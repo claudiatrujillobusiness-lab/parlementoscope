@@ -1,13 +1,24 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { commissions, deputies, meta, periodLabel, topics } from "@/lib/data";
+import { useEffect, useMemo, useState } from "react";
+import {
+  commissions,
+  deputies,
+  latestWeek,
+  meta,
+  periodLabel,
+  shortDate,
+  topics,
+} from "@/lib/data";
+
+const PER_PAGE = 15;
 
 export default function Home() {
   const [topic, setTopic] = useState(topics[0]);
   const [commission, setCommission] = useState(commissions[0]);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<"desc" | "asc">("desc");
+  const [page, setPage] = useState(1);
 
   const filtered = useMemo(() => deputies
     .filter(d => topic === topics[0] || d.topics.includes(topic))
@@ -15,6 +26,12 @@ export default function Home() {
     .filter(d => `${d.name} ${d.group} ${d.department}`.toLowerCase().includes(query.toLowerCase()))
     .sort((a, b) => (sort === "desc" ? 1 : -1) * (metric(b) - metric(a))),
     [topic, commission, query, sort]);
+
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+  const safePage = Math.min(page, pageCount);
+  const visible = filtered.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
+
+  useEffect(() => { setPage(1); }, [topic, commission, query, sort]);
 
   return <main className="shell">
     <header className="topbar">
@@ -43,24 +60,44 @@ export default function Home() {
       </div>
 
       <div className="table-head">
-        <div><p className="eyebrow">CLASSEMENT DES PRISES DE PAROLE</p><h2>{filtered.length} député{filtered.length > 1 ? "s" : ""} affiché{filtered.length > 1 ? "s" : ""}</h2></div>
+        <p className="eyebrow">CLASSEMENT DES PRISES DE PAROLE</p>
         <button className="sort" onClick={() => setSort(sort === "desc" ? "asc" : "desc")}>Trier : {sort === "desc" ? "plus actif" : "moins actif"} ↕</button>
       </div>
 
       <div className="table-wrap">
         <table>
-          <thead><tr><th>Rang</th><th>Député</th><th>Groupe / territoire</th><th>Prises de parole</th><th>Mots prononcés</th></tr></thead>
-          <tbody>{filtered.map((d, i) => <tr key={d.id}>
-            <td className="rank">{i + 1}</td>
-            <td><strong>{d.name}</strong><small>{d.commissionNames[0] ?? "—"}</small></td>
-            <td>{d.group}<small>{d.department}</small></td>
-            <td className="number">{metric(d).toLocaleString("fr-FR")}</td>
-            <td className="number">{d.words.toLocaleString("fr-FR")}</td>
-          </tr>)}
-          {filtered.length === 0 && <tr><td colSpan={5} className="empty">Aucun résultat avec ces filtres.</td></tr>}</tbody>
+          <thead><tr><th>Rang</th><th>Député</th><th>Groupe / territoire</th><th>Prises de parole</th><th>Cette semaine</th></tr></thead>
+          <tbody>{visible.map((d, i) => {
+            const current = d.recent.at(-1) ?? 0;
+            const before = d.recent.at(-2) ?? 0;
+            const delta = current - before;
+            return <tr key={d.id}>
+              <td className="rank">{(safePage - 1) * PER_PAGE + i + 1}</td>
+              <td>
+                <strong>{d.name}</strong>
+                {d.role && <small className="role">{d.role}</small>}
+                {!d.role && <small>{d.commissionNames[0] ?? "—"}</small>}
+              </td>
+              <td>{d.group}<small>{d.department}</small></td>
+              <td className="number">{metric(d).toLocaleString("fr-FR")}</td>
+              <td>
+                <div className="week-cell">
+                  <span className="week-num">{current.toLocaleString("fr-FR")}</span>
+                  <DeltaChip delta={delta} compact />
+                </div>
+              </td>
+            </tr>;
+          })}
+          {visible.length === 0 && <tr><td colSpan={5} className="empty">Aucun résultat avec ces filtres.</td></tr>}</tbody>
         </table>
       </div>
-      <p className="footnote">Unité de comptage : une prise de parole = un ensemble de paragraphes consécutifs attribués au même député dans un même point de l'ordre du jour (minimum 5 mots), hors didascalies. Les thèmes sont déduits du point de l'ordre du jour. Méthode détaillée dans <code>scripts/build-data.mjs</code>.</p>
+
+      <nav className="pager" aria-label="Pagination">
+        <button className="pager-btn" disabled={safePage <= 1} onClick={() => setPage(safePage - 1)}>← Précédent</button>
+        <span className="pager-info">{filtered.length === 0 ? "—" : <>Députés {(safePage - 1) * PER_PAGE + 1}–{Math.min(safePage * PER_PAGE, filtered.length)} sur {filtered.length.toLocaleString("fr-FR")}</>}</span>
+        <button className="pager-btn" disabled={safePage >= pageCount} onClick={() => setPage(safePage + 1)}>Suivant →</button>
+      </nav>
+      <p className="footnote">« Cette semaine » compte les prises de parole de la dernière semaine couverte par les comptes rendus ({latestWeek ? `${shortDate(latestWeek.debut)} → ${shortDate(latestWeek.fin)}` : "—"}), avec l'évolution par rapport à la semaine précédente. Unité de comptage : une prise de parole = un ensemble de paragraphes consécutifs attribués au même député dans un même point de l'ordre du jour (minimum 5 mots), hors didascalies. Détail dans <code>scripts/build-data.mjs</code>.</p>
     </section>
 
     <section className="method">
@@ -74,4 +111,26 @@ export default function Home() {
 
 function metric(d: (typeof deputies)[number]) {
   return d.total;
+}
+
+function DeltaChip({ delta, compact, label }: { delta: number; compact?: boolean; label?: string }) {
+  const dir = delta > 0 ? "up" : delta < 0 ? "down" : "flat";
+  return <span className={`chip ${dir}${compact ? " compact" : ""}`} title={label}>
+    <TrendArrow dir={dir} />
+    {Math.abs(delta).toLocaleString("fr-FR")}
+    {!compact && <small> {label}</small>}
+  </span>;
+}
+
+function TrendArrow({ dir }: { dir: "up" | "down" | "flat" }) {
+  if (dir === "flat") {
+    return <svg className="trend" viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M1.5 6h9" />
+    </svg>;
+  }
+  const up = dir === "up";
+  return <svg className="trend" viewBox="0 0 12 12" aria-hidden="true">
+    <path d={up ? "M1.5 10.5 L4.8 6.6 L6.8 8.4 L9.6 5" : "M1.5 1.5 L4.8 5.4 L6.8 3.6 L9.6 7"} />
+    <path className="head" d={up ? "M6.6 1.8 H10.6 V5.8 Z" : "M6.6 10.2 H10.6 V6.2 Z"} />
+  </svg>;
 }

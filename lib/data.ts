@@ -8,11 +8,11 @@ type RawDeputy = {
   circonscription: string | null;
   groupe: string | null;
   groupeAbrev: string | null;
+  role: string | null;
   commissions: string[];
   interventions: number;
-  mots: number;
   themes: Record<string, number>;
-  topPoints: [string, number][];
+  semainesRecentes: number[];
 };
 
 const data = raw as unknown as {
@@ -25,6 +25,7 @@ const data = raw as unknown as {
     interventionsComptees: number;
   };
   themes: [string, number][];
+  semaines: { debut: string; fin: string; total: number }[];
   deputes: RawDeputy[];
 };
 
@@ -33,10 +34,11 @@ export type Deputy = {
   name: string;
   group: string;
   department: string;
+  role: string | null;
   total: number;
-  words: number;
   topics: string[];
   commissionNames: string[];
+  recent: number[];
 };
 
 export const meta = {
@@ -50,12 +52,13 @@ export const deputies: Deputy[] = data.deputes.map((d) => ({
   name: d.nom,
   group: d.groupeAbrev ?? d.groupe ?? "Sans groupe",
   department: d.departement ?? "Non renseigné",
+  role: d.role,
   total: d.interventions,
-  words: d.mots,
   topics: Object.entries(d.themes)
     .filter(([t, n]) => n > 0 && t !== "Autres" && t !== "Procédure de séance")
     .map(([t]) => t),
   commissionNames: d.commissions,
+  recent: d.semainesRecentes,
 }));
 
 const themeNames = data.themes.map(([t]) => t).filter((t) => t !== "Autres");
@@ -67,3 +70,30 @@ const commissionNames = [...new Set(deputies.flatMap((d) => d.commissionNames))]
 export const commissions = ["Toutes les commissions", ...commissionNames];
 
 export const periodLabel = `${data.couverture.datePremiereSeance.slice(0, 10)} → ${data.couverture.dateDerniereSeance.slice(0, 10)}`;
+
+/** Série hebdomadaire complète (trous = semaines sans séance). */
+export const weeks: { debut: string; fin: string; total: number }[] = data.semaines;
+
+/** 12 dernières semaines, pour le graphique. */
+export const recentWeeks = weeks.slice(-12);
+
+/** Dernière semaine avec des données + comparaison semaine précédente. */
+export const latestWeek = (() => {
+  const last = weeks.at(-1);
+  const prev = weeks.at(-2);
+  if (!last) return null;
+  return {
+    debut: last.debut,
+    fin: last.fin,
+    total: last.total,
+    previous: prev?.total ?? 0,
+    delta: last.total - (prev?.total ?? 0),
+  };
+})();
+
+const MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+
+export function shortDate(iso: string) {
+  const [, m, d] = iso.split("-");
+  return `${Number(d)} ${MONTHS[Number(m) - 1]}`;
+}
