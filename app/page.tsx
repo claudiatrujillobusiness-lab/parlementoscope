@@ -7,7 +7,6 @@ import {
   latestWeek,
   meta,
   periodLabel,
-  recentWeeks,
   shortDate,
   topics,
 } from "@/lib/data";
@@ -34,8 +33,6 @@ export default function Home() {
 
   useEffect(() => { setPage(1); }, [topic, commission, query, sort]);
 
-  const maxWeek = Math.max(...recentWeeks.map(w => w.total), 1);
-
   return <main className="shell">
     <header className="topbar">
       <a className="brand" href="/">PARLEMENTOSCOPE</a>
@@ -48,25 +45,6 @@ export default function Home() {
       <p className="intro">Classement des députés de l'Assemblée nationale selon leurs prises de parole en séance publique, depuis l'ouverture de la 17e législature. Filtrez par thématique ou par commission permanente.</p>
       <div className="notice"><strong>Données réelles :</strong> {meta.couverture.seancesAnalysees} séances publiques analysées ({meta.couverture.interventionsComptees.toLocaleString("fr-FR")} prises de parole), source comptes rendus officiels de l'Assemblée nationale. Mise à jour du générateur&nbsp;: {meta.generatedAt.slice(0, 10)}.</div>
     </section>
-
-    {latestWeek && <section className="panel weekly">
-      <div className="weekly-head">
-        <div>
-          <p className="eyebrow">RYTHME HEBDOMADAIRE</p>
-          <h2>Semaine du {shortDate(latestWeek.debut)} au {shortDate(latestWeek.fin)}&nbsp;: {latestWeek.total.toLocaleString("fr-FR")} prises de parole</h2>
-        </div>
-        <DeltaChip delta={latestWeek.delta} label="vs semaine précédente" />
-      </div>
-      <div className="bars" role="img" aria-label="Prises de parole par semaine sur les 12 dernières semaines">
-        {recentWeeks.map(w => (
-          <div className="bar-col" key={w.debut} title={`${shortDate(w.debut)} → ${shortDate(w.fin)} : ${w.total.toLocaleString("fr-FR")} prises de parole`}>
-            <span className="bar-value">{w.total > 0 ? w.total.toLocaleString("fr-FR") : ""}</span>
-            <div className="bar" style={{ height: `${Math.max(4, Math.round(100 * w.total / maxWeek))}%` }} data-last={w === recentWeeks.at(-1) ? "" : undefined} />
-            <span className="bar-label">{shortDate(w.debut)}</span>
-          </div>
-        ))}
-      </div>
-    </section>}
 
     <section className="panel">
       <div className="filters">
@@ -93,7 +71,6 @@ export default function Home() {
             const current = d.recent.at(-1) ?? 0;
             const before = d.recent.at(-2) ?? 0;
             const delta = current - before;
-            const maxRecent = Math.max(...d.recent, 1);
             return <tr key={d.id}>
               <td className="rank">{(safePage - 1) * PER_PAGE + i + 1}</td>
               <td>
@@ -107,9 +84,6 @@ export default function Home() {
                 <div className="week-cell">
                   <span className="week-num">{current.toLocaleString("fr-FR")}</span>
                   <DeltaChip delta={delta} compact />
-                  <span className="spark" aria-hidden="true">
-                    {d.recent.map((n, k) => <i key={k} style={{ height: `${Math.max(8, Math.round(100 * n / maxRecent))}%` }} data-last={k === d.recent.length - 1 ? "" : undefined} />)}
-                  </span>
                 </div>
               </td>
             </tr>;
