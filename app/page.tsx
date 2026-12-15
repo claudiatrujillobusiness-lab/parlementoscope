@@ -114,10 +114,23 @@ function metric(d: (typeof deputies)[number]) {
 }
 
 function DeltaChip({ delta, compact, label }: { delta: number; compact?: boolean; label?: string }) {
-  const cls = delta > 0 ? "up" : delta < 0 ? "down" : "flat";
-  const sign = delta > 0 ? "+" : delta < 0 ? "−" : "=";
-  return <span className={`chip ${cls}${compact ? " compact" : ""}`} title={label}>
-    {sign}{Math.abs(delta).toLocaleString("fr-FR")}
+  const dir = delta > 0 ? "up" : delta < 0 ? "down" : "flat";
+  return <span className={`chip ${dir}${compact ? " compact" : ""}`} title={label}>
+    <TrendArrow dir={dir} />
+    {Math.abs(delta).toLocaleString("fr-FR")}
     {!compact && <small> {label}</small>}
   </span>;
+}
+
+function TrendArrow({ dir }: { dir: "up" | "down" | "flat" }) {
+  if (dir === "flat") {
+    return <svg className="trend" viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M1.5 6h9" />
+    </svg>;
+  }
+  const up = dir === "up";
+  return <svg className="trend" viewBox="0 0 12 12" aria-hidden="true">
+    <path d={up ? "M1.5 10.5 L4.8 6.6 L6.8 8.4 L9.6 5" : "M1.5 1.5 L4.8 5.4 L6.8 3.6 L9.6 7"} />
+    <path className="head" d={up ? "M6.6 1.8 H10.6 V5.8 Z" : "M6.6 10.2 H10.6 V6.2 Z"} />
+  </svg>;
 }
