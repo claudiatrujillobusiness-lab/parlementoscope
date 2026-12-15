@@ -4,16 +4,22 @@ Observatoire citoyen de l’activité parlementaire des députés de l’Assembl
 
 ## État du projet
 
-Cette archive contient un **prototype Next.js autonome** avec données fictives clairement identifiées. Elle n'est pas une copie du dépôt GitHub existant et n'est pas encore connectée aux données officielles de l'Assemblée nationale ou de Tricoteuses.
+Le site affiche désormais des **données réelles** : comptes rendus de séance publique de la 17e législature (Assemblée nationale, données ouvertes), agrégés par le pipeline `scripts/build-data.mjs` dans `data/parlementoscope.json`.
 
-## Fonctionnalités du prototype
+## Mettre à jour les données
 
-- Classement des députés
-- Recherche par nom ou groupe
-- Filtres thématiques et par commission
-- Vue d'ensemble, séance publique et commissions
-- Indicateurs d'activité illustratifs
-- Méthodologie et avertissement sur les données de démonstration
+```bash
+node scripts/build-data.mjs
+```
+
+Télécharge les jeux de données officiels (comptes rendus Syceron + AMO10), agrège les prises de parole par député (thématiques, commissions, groupes) et réécrit `data/parlementoscope.json`. Committer le JSON généré ; le site est statique et se redéploie à chaque push.
+
+## Fonctionnalités
+
+- Classement des députés par prises de parole en séance publique (17e législature)
+- Recherche par nom, groupe ou département
+- Filtres thématiques (déduits des points de l'ordre du jour) et par commission permanente
+- Méthodologie documentée et pipeline réexécutable publiquement
 
 ## Démarrer en local
 
@@ -48,7 +54,7 @@ Voir `sql/schema.sql`. Les tables `thematiques` contiennent le référentiel des
 - Assemblée nationale : https://www.assemblee-nationale.fr/
 - Tricoteuses : https://www.tricoteuses.fr/assemblee
 
-Les sources, règles de collecte, dates de mise à jour et règles de classification devront être documentées avant toute publication de classements réels.
+Les règles de comptage sont documentées dans `scripts/build-data.mjs` (en-tête) et affichées sur le site. Elles seront affinées avant toute interprétation politique des classements.
 
 ## Méthodologie à finaliser
 
