@@ -6,7 +6,6 @@ import {
   deputies,
   latestWeek,
   meta,
-  periodLabel,
   shortDate,
   topics,
 } from "@/lib/data";
@@ -36,7 +35,7 @@ export default function Home() {
   return <main className="shell">
     <header className="topbar">
       <a className="brand" href="/">PARLEMENTOSCOPE</a>
-      <span className="legislature">17e LÉGISLATURE · SÉANCES PUBLIQUES · {periodLabel}</span>
+      <span className="legislature">17e LÉGISLATURE · SÉANCES PUBLIQUES</span>
     </header>
 
     <section className="hero">

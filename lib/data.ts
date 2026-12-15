@@ -69,8 +69,6 @@ const commissionNames = [...new Set(deputies.flatMap((d) => d.commissionNames))]
 );
 export const commissions = ["Toutes les commissions", ...commissionNames];
 
-export const periodLabel = `${data.couverture.datePremiereSeance.slice(0, 10)} → ${data.couverture.dateDerniereSeance.slice(0, 10)}`;
-
 /** Série hebdomadaire complète (trous = semaines sans séance). */
 export const weeks: { debut: string; fin: string; total: number }[] = data.semaines;
 
