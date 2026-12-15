@@ -60,7 +60,7 @@ export default function Home() {
       </div>
 
       <div className="table-head">
-        <div><p className="eyebrow">CLASSEMENT DES PRISES DE PAROLE</p><h2>{filtered.length} député{filtered.length > 1 ? "s" : ""} — page {safePage} sur {pageCount}</h2></div>
+        <p className="eyebrow">CLASSEMENT DES PRISES DE PAROLE</p>
         <button className="sort" onClick={() => setSort(sort === "desc" ? "asc" : "desc")}>Trier : {sort === "desc" ? "plus actif" : "moins actif"} ↕</button>
       </div>
 
