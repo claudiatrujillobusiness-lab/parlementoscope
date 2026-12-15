@@ -103,6 +103,7 @@ h1 {
   background: var(--card);
   font-size: 13.5px;
   line-height: 1.6;
+  text-align: justify;
   color: #3d4552;
 }
 .notice strong { color: var(--ink); }
