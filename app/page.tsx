@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { commissions, deputies, meta, periodLabel, topics } from "@/lib/data";
+import {
+  commissions,
+  deputies,
+  latestWeek,
+  meta,
+  periodLabel,
+  recentWeeks,
+  shortDate,
+  topics,
+} from "@/lib/data";
 
 const PER_PAGE = 15;
 
@@ -25,6 +34,8 @@ export default function Home() {
 
   useEffect(() => { setPage(1); }, [topic, commission, query, sort]);
 
+  const maxWeek = Math.max(...recentWeeks.map(w => w.total), 1);
+
   return <main className="shell">
     <header className="topbar">
       <a className="brand" href="/">PARLEMENTOSCOPE</a>
@@ -37,6 +48,25 @@ export default function Home() {
       <p className="intro">Classement des députés de l'Assemblée nationale selon leurs prises de parole en séance publique, depuis l'ouverture de la 17e législature. Filtrez par thématique ou par commission permanente.</p>
       <div className="notice"><strong>Données réelles :</strong> {meta.couverture.seancesAnalysees} séances publiques analysées ({meta.couverture.interventionsComptees.toLocaleString("fr-FR")} prises de parole), source comptes rendus officiels de l'Assemblée nationale. Mise à jour du générateur&nbsp;: {meta.generatedAt.slice(0, 10)}.</div>
     </section>
+
+    {latestWeek && <section className="panel weekly">
+      <div className="weekly-head">
+        <div>
+          <p className="eyebrow">RYTHME HEBDOMADAIRE</p>
+          <h2>Semaine du {shortDate(latestWeek.debut)} au {shortDate(latestWeek.fin)}&nbsp;: {latestWeek.total.toLocaleString("fr-FR")} prises de parole</h2>
+        </div>
+        <DeltaChip delta={latestWeek.delta} label="vs semaine précédente" />
+      </div>
+      <div className="bars" role="img" aria-label="Prises de parole par semaine sur les 12 dernières semaines">
+        {recentWeeks.map(w => (
+          <div className="bar-col" key={w.debut} title={`${shortDate(w.debut)} → ${shortDate(w.fin)} : ${w.total.toLocaleString("fr-FR")} prises de parole`}>
+            <span className="bar-value">{w.total > 0 ? w.total.toLocaleString("fr-FR") : ""}</span>
+            <div className="bar" style={{ height: `${Math.max(4, Math.round(100 * w.total / maxWeek))}%` }} data-last={w === recentWeeks.at(-1) ? "" : undefined} />
+            <span className="bar-label">{shortDate(w.debut)}</span>
+          </div>
+        ))}
+      </div>
+    </section>}
 
     <section className="panel">
       <div className="filters">
@@ -58,14 +88,32 @@ export default function Home() {
 
       <div className="table-wrap">
         <table>
-          <thead><tr><th>Rang</th><th>Député</th><th>Groupe / territoire</th><th>Prises de parole</th><th>Mots prononcés</th></tr></thead>
-          <tbody>{visible.map((d, i) => <tr key={d.id}>
-            <td className="rank">{(safePage - 1) * PER_PAGE + i + 1}</td>
-            <td><strong>{d.name}</strong><small>{d.commissionNames[0] ?? "—"}</small></td>
-            <td>{d.group}<small>{d.department}</small></td>
-            <td className="number">{metric(d).toLocaleString("fr-FR")}</td>
-            <td className="number">{d.words.toLocaleString("fr-FR")}</td>
-          </tr>)}
+          <thead><tr><th>Rang</th><th>Député</th><th>Groupe / territoire</th><th>Prises de parole</th><th>Cette semaine</th></tr></thead>
+          <tbody>{visible.map((d, i) => {
+            const current = d.recent.at(-1) ?? 0;
+            const before = d.recent.at(-2) ?? 0;
+            const delta = current - before;
+            const maxRecent = Math.max(...d.recent, 1);
+            return <tr key={d.id}>
+              <td className="rank">{(safePage - 1) * PER_PAGE + i + 1}</td>
+              <td>
+                <strong>{d.name}</strong>
+                {d.role && <small className="role">{d.role}</small>}
+                {!d.role && <small>{d.commissionNames[0] ?? "—"}</small>}
+              </td>
+              <td>{d.group}<small>{d.department}</small></td>
+              <td className="number">{metric(d).toLocaleString("fr-FR")}</td>
+              <td>
+                <div className="week-cell">
+                  <span className="week-num">{current.toLocaleString("fr-FR")}</span>
+                  <DeltaChip delta={delta} compact />
+                  <span className="spark" aria-hidden="true">
+                    {d.recent.map((n, k) => <i key={k} style={{ height: `${Math.max(8, Math.round(100 * n / maxRecent))}%` }} data-last={k === d.recent.length - 1 ? "" : undefined} />)}
+                  </span>
+                </div>
+              </td>
+            </tr>;
+          })}
           {visible.length === 0 && <tr><td colSpan={5} className="empty">Aucun résultat avec ces filtres.</td></tr>}</tbody>
         </table>
       </div>
@@ -75,7 +123,7 @@ export default function Home() {
         <span className="pager-info">{filtered.length === 0 ? "—" : <>Députés {(safePage - 1) * PER_PAGE + 1}–{Math.min(safePage * PER_PAGE, filtered.length)} sur {filtered.length.toLocaleString("fr-FR")}</>}</span>
         <button className="pager-btn" disabled={safePage >= pageCount} onClick={() => setPage(safePage + 1)}>Suivant →</button>
       </nav>
-      <p className="footnote">Unité de comptage : une prise de parole = un ensemble de paragraphes consécutifs attribués au même député dans un même point de l'ordre du jour (minimum 5 mots), hors didascalies. Les thèmes sont déduits du point de l'ordre du jour. Méthode détaillée dans <code>scripts/build-data.mjs</code>.</p>
+      <p className="footnote">« Cette semaine » compte les prises de parole de la dernière semaine couverte par les comptes rendus ({latestWeek ? `${shortDate(latestWeek.debut)} → ${shortDate(latestWeek.fin)}` : "—"}), avec l'évolution par rapport à la semaine précédente. Unité de comptage : une prise de parole = un ensemble de paragraphes consécutifs attribués au même député dans un même point de l'ordre du jour (minimum 5 mots), hors didascalies. Détail dans <code>scripts/build-data.mjs</code>.</p>
     </section>
 
     <section className="method">
@@ -89,4 +137,13 @@ export default function Home() {
 
 function metric(d: (typeof deputies)[number]) {
   return d.total;
+}
+
+function DeltaChip({ delta, compact, label }: { delta: number; compact?: boolean; label?: string }) {
+  const cls = delta > 0 ? "up" : delta < 0 ? "down" : "flat";
+  const sign = delta > 0 ? "+" : delta < 0 ? "−" : "=";
+  return <span className={`chip ${cls}${compact ? " compact" : ""}`} title={label}>
+    {sign}{Math.abs(delta).toLocaleString("fr-FR")}
+    {!compact && <small> {label}</small>}
+  </span>;
 }

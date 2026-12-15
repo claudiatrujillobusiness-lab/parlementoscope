@@ -33,6 +33,7 @@ import path from "node:path";
 import { pipeline } from "node:stream/promises";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { fileURLToPath } from "node:url";
 
 const execFileP = promisify(execFile);
 
@@ -40,6 +41,8 @@ const CACHE = (() => {
   const flag = process.argv.indexOf("--cache");
   return flag !== -1 && process.argv[flag + 1] ? path.resolve(process.argv[flag + 1]) : "/tmp/parlementoscope-cache";
 })();
+
+let ROLES = {};
 
 const SOURCES = {
   debats: {
@@ -65,6 +68,19 @@ const THEMES = [
   ["Europe & international", /\b(europ|union européenne|international|diplomat|extérieur|coopération|aide au développement|ong|ukraine|gaza|israël|afrique|chine|états-unis)\b/i],
   ["Institutions & démocratie", /\b(constitution|institution|référend|révision|laïcité|corruption|transparence|censure|motion|votation|scrutin|élection|vote)\b/i],
 ];
+
+function mondayOf(iso) {
+  const d = new Date(iso + "T00:00:00Z");
+  const dow = (d.getUTCDay() + 6) % 7; // lundi = 0
+  d.setUTCDate(d.getUTCDate() - dow);
+  return d.toISOString().slice(0, 10);
+}
+
+function addDays(iso, n) {
+  const d = new Date(iso + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
 
 function themeForTitle(title) {
   if (!title) return "Autres";
@@ -117,6 +133,13 @@ async function loadDeputies() {
   const amoDir = await ensureSource("acteurs", SOURCES.acteurs);
   const acteurDir = path.join(amoDir, "json", "acteur");
   const organeDir = path.join(amoDir, "json", "organe");
+
+  // rôles mis à la main (ex. président·e de l'Assemblée), absents de l'AMO10
+  try {
+    ROLES = JSON.parse(await readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "roles.json"), "utf8"));
+  } catch {
+    ROLES = {};
+  }
 
   // Organes: uid -> {libelle, type}
   const organes = new Map();
@@ -184,6 +207,8 @@ async function loadDeputies() {
       mots: 0,
       themes: {},
       pointTitles: {},
+      weekly: {},
+      role: ROLES[uid]?.role ?? null,
     });
   }
   return deputies;
@@ -199,15 +224,18 @@ async function countInterventions(deputies) {
   let dateMin = null;
   let dateMax = null;
   let interventionsTotal = 0;
+  const weekly = new Map(); // début de semaine (lundi, ISO) -> total
 
   for (const f of files) {
     const xml = await readFile(path.join(crDir, f), "utf8");
 
     const dateM = xml.match(/<dateSeance>(\d{4})(\d{2})(\d{2})/);
+    let weekStart = null;
     if (dateM) {
       const iso = `${dateM[1]}-${dateM[2]}-${dateM[3]}`;
       if (dateMin === null || iso < dateMin) dateMin = iso;
       if (dateMax === null || iso > dateMax) dateMax = iso;
+      weekStart = mondayOf(iso);
     }
     seances++;
 
@@ -226,10 +254,18 @@ async function countInterventions(deputies) {
       dep.interventions += 1;
       dep.mots += group.words;
       interventionsTotal++;
+      if (weekStart) {
+        weekly.set(weekStart, (weekly.get(weekStart) ?? 0) + 1);
+        dep.weekly[weekStart] = (dep.weekly[weekStart] ?? 0) + 1;
+      }
       dep.themes[group.theme] = (dep.themes[group.theme] ?? 0) + 1;
       if (group.title) {
         const key = group.title.length > 120 ? group.title.slice(0, 117) + "…" : group.title;
         dep.pointTitles[key] = (dep.pointTitles[key] ?? 0) + 1;
+      }
+      if (weekStart) {
+        weekly.set(weekStart, (weekly.get(weekStart) ?? 0) + 1);
+        dep.weekly[weekStart] = (dep.weekly[weekStart] ?? 0) + 1;
       }
       group = null;
     };
@@ -302,7 +338,7 @@ async function countInterventions(deputies) {
     }
     closeGroup();
   }
-  return { seances, dateMin, dateMax, interventionsTotal };
+  return { seances, dateMin, dateMax, interventionsTotal, weekly };
 }
 
 async function main() {
@@ -310,6 +346,19 @@ async function main() {
   console.log(`[députés] ${deputies.size} députés en exercice (17e législature)`);
   const meta = await countInterventions(deputies);
   console.log(`[interventions] ${meta.interventionsTotal} prises de parole comptées`);
+
+  // série hebdomadaire continue (trous = semaines sans séance)
+  const weekKeys = [...meta.weekly.keys()].sort();
+  const weeklySeries = [];
+  if (weekKeys.length > 0) {
+    let cursor = weekKeys[0];
+    const last = weekKeys[weekKeys.length - 1];
+    while (cursor <= last) {
+      weeklySeries.push({ debut: cursor, fin: addDays(cursor, 6), total: meta.weekly.get(cursor) ?? 0 });
+      cursor = addDays(cursor, 7);
+    }
+  }
+  const recentWeeks = weeklySeries.slice(-8).map((w) => w.debut);
 
   const list = [...deputies.values()]
     .filter((d) => d.interventions > 0 || d.commissions.length > 0)
@@ -321,6 +370,7 @@ async function main() {
       circonscription: d.circonscription,
       groupe: d.groupe,
       groupeAbrev: d.groupeAbrev,
+      role: d.role,
       commissions: d.commissions,
       interventions: d.interventions,
       mots: d.mots,
@@ -328,6 +378,7 @@ async function main() {
       topPoints: Object.entries(d.pointTitles)
         .sort((a, b) => b[1] - a[1])
         .slice(0, 5),
+      semainesRecentes: recentWeeks.map((k) => d.weekly[k] ?? 0),
     }))
     .sort((a, b) => b.interventions - a.interventions);
 
@@ -353,6 +404,7 @@ async function main() {
       limites: ["les interventions du/de la président(e) de séance (député[e]) sont comptées", "le thème est déduit du point de l'ordre du jour, pas du contenu du discours"],
     },
     themes: Object.entries(themeTotals).sort((a, b) => b[1] - a[1]),
+    semaines: weeklySeries,
     deputes: list,
   };
 
