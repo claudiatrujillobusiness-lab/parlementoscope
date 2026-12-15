@@ -1,13 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { commissions, deputies, meta, periodLabel, topics } from "@/lib/data";
+
+const PER_PAGE = 15;
 
 export default function Home() {
   const [topic, setTopic] = useState(topics[0]);
   const [commission, setCommission] = useState(commissions[0]);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<"desc" | "asc">("desc");
+  const [page, setPage] = useState(1);
 
   const filtered = useMemo(() => deputies
     .filter(d => topic === topics[0] || d.topics.includes(topic))
@@ -15,6 +18,12 @@ export default function Home() {
     .filter(d => `${d.name} ${d.group} ${d.department}`.toLowerCase().includes(query.toLowerCase()))
     .sort((a, b) => (sort === "desc" ? 1 : -1) * (metric(b) - metric(a))),
     [topic, commission, query, sort]);
+
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+  const safePage = Math.min(page, pageCount);
+  const visible = filtered.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
+
+  useEffect(() => { setPage(1); }, [topic, commission, query, sort]);
 
   return <main className="shell">
     <header className="topbar">
@@ -43,23 +52,29 @@ export default function Home() {
       </div>
 
       <div className="table-head">
-        <div><p className="eyebrow">CLASSEMENT DES PRISES DE PAROLE</p><h2>{filtered.length} député{filtered.length > 1 ? "s" : ""} affiché{filtered.length > 1 ? "s" : ""}</h2></div>
+        <div><p className="eyebrow">CLASSEMENT DES PRISES DE PAROLE</p><h2>{filtered.length} député{filtered.length > 1 ? "s" : ""} — page {safePage} sur {pageCount}</h2></div>
         <button className="sort" onClick={() => setSort(sort === "desc" ? "asc" : "desc")}>Trier : {sort === "desc" ? "plus actif" : "moins actif"} ↕</button>
       </div>
 
       <div className="table-wrap">
         <table>
           <thead><tr><th>Rang</th><th>Député</th><th>Groupe / territoire</th><th>Prises de parole</th><th>Mots prononcés</th></tr></thead>
-          <tbody>{filtered.map((d, i) => <tr key={d.id}>
-            <td className="rank">{i + 1}</td>
+          <tbody>{visible.map((d, i) => <tr key={d.id}>
+            <td className="rank">{(safePage - 1) * PER_PAGE + i + 1}</td>
             <td><strong>{d.name}</strong><small>{d.commissionNames[0] ?? "—"}</small></td>
             <td>{d.group}<small>{d.department}</small></td>
             <td className="number">{metric(d).toLocaleString("fr-FR")}</td>
             <td className="number">{d.words.toLocaleString("fr-FR")}</td>
           </tr>)}
-          {filtered.length === 0 && <tr><td colSpan={5} className="empty">Aucun résultat avec ces filtres.</td></tr>}</tbody>
+          {visible.length === 0 && <tr><td colSpan={5} className="empty">Aucun résultat avec ces filtres.</td></tr>}</tbody>
         </table>
       </div>
+
+      <nav className="pager" aria-label="Pagination">
+        <button className="pager-btn" disabled={safePage <= 1} onClick={() => setPage(safePage - 1)}>← Précédent</button>
+        <span className="pager-info">{filtered.length === 0 ? "—" : <>Députés {(safePage - 1) * PER_PAGE + 1}–{Math.min(safePage * PER_PAGE, filtered.length)} sur {filtered.length.toLocaleString("fr-FR")}</>}</span>
+        <button className="pager-btn" disabled={safePage >= pageCount} onClick={() => setPage(safePage + 1)}>Suivant →</button>
+      </nav>
       <p className="footnote">Unité de comptage : une prise de parole = un ensemble de paragraphes consécutifs attribués au même député dans un même point de l'ordre du jour (minimum 5 mots), hors didascalies. Les thèmes sont déduits du point de l'ordre du jour. Méthode détaillée dans <code>scripts/build-data.mjs</code>.</p>
     </section>
 

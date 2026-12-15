@@ -204,6 +204,30 @@ td small { display: block; color: var(--muted); font-size: 12px; margin-top: 4px
 th:last-child, td:last-child { text-align: right; }
 
 .empty { text-align: center; color: var(--muted); padding: 44px; font-size: 14px; }
+
+/* ---------- Pager ---------- */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+}
+.pager-btn {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.pager-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.pager-btn:disabled { opacity: 0.4; cursor: default; }
+.pager-info { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: center; }
 .footnote { font-size: 12px; line-height: 1.6; color: var(--muted); margin: 22px 0 0; }
 .footnote code {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -258,6 +282,7 @@ footer span:first-child { font-weight: 700; color: var(--ink); letter-spacing: 0
   .panel { padding: 20px 16px 18px; border-radius: 12px; }
   .filters { grid-template-columns: 1fr; gap: 16px; }
   .table-head { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 20px; }
+  .pager { flex-direction: column; gap: 12px; }
   .method { grid-template-columns: 1fr; gap: 20px; padding: 56px 0; }
   footer { flex-direction: column; gap: 8px; }
 }
