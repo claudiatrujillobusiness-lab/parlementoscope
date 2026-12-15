@@ -12,6 +12,21 @@ import {
 
 const PER_PAGE = 15;
 
+const GROUP_STYLES: Record<string, { code: string; bg: string; ink: string }> = {
+  "Ensemble pour la République": { code: "ENS", bg: "#fdf1df", ink: "#b45309" },
+  "La France insoumise - Nouveau Front Populaire": { code: "LFI", bg: "#fdeaea", ink: "#b91c1c" },
+  "Les Démocrates": { code: "DEM", bg: "#fdeee2", ink: "#c2410c" },
+  "Horizons & Indépendants": { code: "HOR", bg: "#e0f2f8", ink: "#0e7490" },
+  "Rassemblement National": { code: "RN", bg: "#e5eaf9", ink: "#1e3a8a" },
+  "Droite Républicaine": { code: "LR", bg: "#e3ebfc", ink: "#1d4ed8" },
+  "Écologiste et Social": { code: "ECO", bg: "#e3f4e8", ink: "#15803d" },
+  "Libertés, Indépendants, Outre-mer et Territoires": { code: "LIOT", bg: "#f0e9fc", ink: "#6d28d9" },
+  "Gauche Démocrate et Républicaine": { code: "GDR", bg: "#fbe7ec", ink: "#881337" },
+  "Socialistes et apparentés": { code: "SOC", bg: "#fce7f1", ink: "#be185d" },
+  "Union des droites pour la République": { code: "UDR", bg: "#dff2f0", ink: "#0f766e" },
+  "Non inscrit": { code: "NI", bg: "#eef0f3", ink: "#4b5563" },
+};
+
 export default function Home() {
   const [topic, setTopic] = useState(topics[0]);
   const [commission, setCommission] = useState(commissions[0]);
@@ -65,7 +80,7 @@ export default function Home() {
 
       <div className="table-wrap">
         <table>
-          <thead><tr><th>Rang</th><th>Député</th><th>Groupe / territoire</th><th>Prises de parole</th><th>Cette semaine</th></tr></thead>
+          <thead><tr><th>Rang</th><th>Député</th><th>Groupe</th><th>Prises de parole</th><th>Cette semaine</th></tr></thead>
           <tbody>{visible.map((d, i) => {
             const current = d.recent.at(-1) ?? 0;
             const before = d.recent.at(-2) ?? 0;
@@ -77,7 +92,10 @@ export default function Home() {
                 {d.role && <small className="role">{d.role}</small>}
                 {!d.role && <small>{d.commissionNames[0] ?? "—"}</small>}
               </td>
-              <td>{d.group}<small>{d.department}</small></td>
+              <td>
+                <GroupPill group={d.group} />
+                <small>{d.department}</small>
+              </td>
               <td className="number">{metric(d).toLocaleString("fr-FR")}</td>
               <td>
                 <div className="week-cell">
@@ -118,6 +136,13 @@ function DeltaChip({ delta, compact, label }: { delta: number; compact?: boolean
     <TrendArrow dir={dir} />
     {Math.abs(delta).toLocaleString("fr-FR")}
     {!compact && <small> {label}</small>}
+  </span>;
+}
+
+function GroupPill({ group }: { group: string }) {
+  const g = GROUP_STYLES[group] ?? { code: group.slice(0, 3).toUpperCase(), bg: "#eef0f3", ink: "#4b5563" };
+  return <span className="pill" style={{ background: g.bg, color: g.ink }} title={group}>
+    <i style={{ background: g.ink }} />{g.code}
   </span>;
 }
 
