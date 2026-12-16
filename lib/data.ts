@@ -37,6 +37,7 @@ export type Deputy = {
   role: string | null;
   total: number;
   topics: string[];
+  themeCounts: Record<string, number>;
   commissionNames: string[];
   recent: number[];
 };
@@ -57,6 +58,7 @@ export const deputies: Deputy[] = data.deputes.map((d) => ({
   topics: Object.entries(d.themes)
     .filter(([t, n]) => n > 0 && t !== "Autres" && t !== "Procédure de séance")
     .map(([t]) => t),
+  themeCounts: d.themes,
   commissionNames: d.commissions,
   recent: d.semainesRecentes,
 }));

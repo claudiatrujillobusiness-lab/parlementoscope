@@ -12,19 +12,19 @@ import {
 
 const PER_PAGE = 15;
 
-const GROUP_STYLES: Record<string, { code: string; bg: string; ink: string }> = {
-  "Ensemble pour la République": { code: "ENS", bg: "#fdf1df", ink: "#b45309" },
-  "La France insoumise - Nouveau Front Populaire": { code: "LFI", bg: "#fdeaea", ink: "#b91c1c" },
-  "Les Démocrates": { code: "DEM", bg: "#fdeee2", ink: "#c2410c" },
-  "Horizons & Indépendants": { code: "HOR", bg: "#e0f2f8", ink: "#0e7490" },
-  "Rassemblement National": { code: "RN", bg: "#e5eaf9", ink: "#1e3a8a" },
-  "Droite Républicaine": { code: "LR", bg: "#e3ebfc", ink: "#1d4ed8" },
-  "Écologiste et Social": { code: "ECO", bg: "#e3f4e8", ink: "#15803d" },
-  "Libertés, Indépendants, Outre-mer et Territoires": { code: "LIOT", bg: "#f0e9fc", ink: "#6d28d9" },
-  "Gauche Démocrate et Républicaine": { code: "GDR", bg: "#fbe7ec", ink: "#881337" },
-  "Socialistes et apparentés": { code: "SOC", bg: "#fce7f1", ink: "#be185d" },
-  "Union des droites pour la République": { code: "UDR", bg: "#dff2f0", ink: "#0f766e" },
-  "Non inscrit": { code: "NI", bg: "#eef0f3", ink: "#4b5563" },
+const GROUP_STYLES: Record<string, { bg: string; ink: string }> = {
+  "EPR": { bg: "#fdf1df", ink: "#b45309" },
+  "LFI-NFP": { bg: "#fdeaea", ink: "#b91c1c" },
+  "DEM": { bg: "#fdeee2", ink: "#c2410c" },
+  "HOR": { bg: "#e0f2f8", ink: "#0e7490" },
+  "RN": { bg: "#e5eaf9", ink: "#1e3a8a" },
+  "DR": { bg: "#e3ebfc", ink: "#1d4ed8" },
+  "ECOS": { bg: "#e3f4e8", ink: "#15803d" },
+  "LIOT": { bg: "#f0e9fc", ink: "#6d28d9" },
+  "GDR": { bg: "#fbe7ec", ink: "#881337" },
+  "SOC": { bg: "#fce7f1", ink: "#be185d" },
+  "UDR": { bg: "#dff2f0", ink: "#0f766e" },
+  "NI": { bg: "#eef0f3", ink: "#4b5563" },
 };
 
 export default function Home() {
@@ -33,6 +33,8 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<"desc" | "asc">("desc");
   const [page, setPage] = useState(1);
+  const [rankTopic, setRankTopic] = useState(topics[1] ?? topics[0]);
+  const [rankCommission, setRankCommission] = useState(commissions[0]);
 
   const filtered = useMemo(() => deputies
     .filter(d => topic === topics[0] || d.topics.includes(topic))
@@ -46,6 +48,19 @@ export default function Home() {
   const visible = filtered.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
 
   useEffect(() => { setPage(1); }, [topic, commission, query, sort]);
+
+  const topByTopic = useMemo(() => deputies
+    .map(d => ({ d, n: rankTopic === topics[0] ? d.total : (d.themeCounts[rankTopic] ?? 0) }))
+    .filter(x => x.n > 0)
+    .sort((a, b) => b.n - a.n)
+    .slice(0, 10),
+    [rankTopic]);
+
+  const topByCommission = useMemo(() => deputies
+    .filter(d => rankCommission === commissions[0] || d.commissionNames.includes(rankCommission))
+    .sort((a, b) => metric(b) - metric(a))
+    .slice(0, 10),
+    [rankCommission]);
 
   return <main className="shell">
     <header className="topbar">
@@ -117,6 +132,42 @@ export default function Home() {
       <p className="footnote">« Cette semaine » compte les prises de parole de la dernière semaine couverte par les comptes rendus ({latestWeek ? `${shortDate(latestWeek.debut)} → ${shortDate(latestWeek.fin)}` : "—"}), avec l'évolution par rapport à la semaine précédente. Unité de comptage : une prise de parole = un ensemble de paragraphes consécutifs attribués au même député dans un même point de l'ordre du jour (minimum 5 mots), hors didascalies. Détail dans <code>scripts/build-data.mjs</code>.</p>
     </section>
 
+    <section className="top10">
+      <section className="panel">
+        <p className="eyebrow">TOP 10 · PAR THÉMATIQUE</p>
+        <label className="rank-select">Thématique
+          <select value={rankTopic} onChange={e => setRankTopic(e.target.value)}>{topics.map(x => <option key={x}>{x}</option>)}</select>
+        </label>
+        <div className="table-wrap mini">
+          <table>
+            <thead><tr><th>Rang</th><th>Député</th><th>Prises de parole</th></tr></thead>
+            <tbody>{topByTopic.map(({ d, n }, i) => <tr key={d.id}>
+              <td className="rank">{i + 1}</td>
+              <td><strong>{d.name}</strong> <GroupPill group={d.group} /></td>
+              <td className="number">{n.toLocaleString("fr-FR")}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="panel">
+        <p className="eyebrow">TOP 10 · PAR COMMISSION</p>
+        <label className="rank-select">Commission
+          <select value={rankCommission} onChange={e => setRankCommission(e.target.value)}>{commissions.map(x => <option key={x}>{x}</option>)}</select>
+        </label>
+        <div className="table-wrap mini">
+          <table>
+            <thead><tr><th>Rang</th><th>Député</th><th>Prises de parole</th></tr></thead>
+            <tbody>{topByCommission.map((d, i) => <tr key={d.id}>
+              <td className="rank">{i + 1}</td>
+              <td><strong>{d.name}</strong> <GroupPill group={d.group} /></td>
+              <td className="number">{metric(d).toLocaleString("fr-FR")}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
     <section className="method">
       <div><p className="eyebrow">TRANSPARENCE</p><h2>Une méthode vérifiable, pas une note opaque.</h2></div>
       <p>Les données proviennent exclusivement des comptes rendus de séance publiques de l'Assemblée nationale (17e législature). Les orateurs non députés (ministres, rapporteurs extérieurs) ne sont pas comptés. Les limites de la méthode — notamment le statut des interventions du ou de la président(e) de séance — sont documentées et le pipeline est réexécutable publiquement via <code>node scripts/build-data.mjs</code>.</p>
@@ -140,9 +191,9 @@ function DeltaChip({ delta, compact, label }: { delta: number; compact?: boolean
 }
 
 function GroupPill({ group }: { group: string }) {
-  const g = GROUP_STYLES[group] ?? { code: group.slice(0, 3).toUpperCase(), bg: "#eef0f3", ink: "#4b5563" };
+  const g = GROUP_STYLES[group] ?? { bg: "#eef0f3", ink: "#4b5563" };
   return <span className="pill" style={{ background: g.bg, color: g.ink }} title={group}>
-    <i style={{ background: g.ink }} />{g.code}
+    <i style={{ background: g.ink }} />{group}
   </span>;
 }
 
