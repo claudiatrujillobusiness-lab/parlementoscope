@@ -170,7 +170,7 @@ export default function Home() {
 
     <section className="method">
       <div><p className="eyebrow">TRANSPARENCE</p><h2>Une méthode vérifiable, pas une note opaque.</h2></div>
-      <p>Les données proviennent exclusivement des comptes rendus de séance publiques de l'Assemblée nationale (17e législature). Les orateurs non députés (ministres, rapporteurs extérieurs) ne sont pas comptés. Les limites de la méthode — notamment le statut des interventions du ou de la président(e) de séance — sont documentées et le pipeline est réexécutable publiquement via <code>node scripts/build-data.mjs</code>.</p>
+      <p>Les données proviennent exclusivement des comptes rendus de séance publiques de l'Assemblée nationale (17e législature). Les orateurs non députés (ministres, fonctionnaires) ne sont pas comptés. Les interventions étiquetées « rapporteur » ou « président de commission » dans les comptes rendus sont exclues, ainsi que toutes celles de Yaël Braun-Pivet, présidente de l'Assemblée nationale. Les autres limites de la méthode sont documentées et le pipeline est réexécutable publiquement via <code>node scripts/build-data.mjs</code>.</p>
     </section>
 
     <footer><span>PARLEMENTOSCOPE</span><span>Données réelles · Assemblée nationale · Comptes rendus publics</span></footer>

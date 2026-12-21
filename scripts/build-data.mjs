@@ -20,8 +20,11 @@
  *    une table de correspondance par mots-clés ;
  *  - les fonctions gouvernementales ne sont pas comptées (orateurs hors
  *    AMO10 ignorés) ;
- *  - les interventions du/de la président(e) de séance, qui est député(e),
- *    sont comptées comme les autres (limite documentée).
+ *  - les interventions étiquetées « rapporteur » ou « président de commission »
+ *    dans les comptes rendus sont exclues ; les suppléants et vice-présidents
+ *    ne sont pas exclus sur la seule mention de ces fonctions ;
+ *  - toutes les interventions de la présidente de l'Assemblée nationale sont
+ *    exclues via data/roles.json.
  *
  * Usage : node scripts/build-data.mjs [--cache DIR]
  * Réutilisation d'un cache local si déjà téléchargé (par défaut /tmp/parlementoscope-cache).
@@ -99,6 +102,15 @@ function stripTags(s) {
     .replace(/&#0?39;/g, "'")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+const RAPPORTEUR_QUALITY = /\brapporteur/i;
+const COMMISSION_PRESIDENT_QUALITY = /^président[e]?\s+(?:de|des)\s+(?:la\s+|les\s+)?commissions?\b/i;
+const SUBSTITUTE_QUALITY = /^suppléant\b/i;
+
+function isExcludedRoleQuality(quality) {
+  if (!quality || SUBSTITUTE_QUALITY.test(quality)) return false;
+  return RAPPORTEUR_QUALITY.test(quality) || COMMISSION_PRESIDENT_QUALITY.test(quality);
 }
 
 async function ensureSource(key, { url, file }) {
@@ -209,6 +221,7 @@ async function loadDeputies() {
       pointTitles: {},
       weekly: {},
       role: ROLES[uid]?.role ?? null,
+      excludeFromRanking: ROLES[uid]?.excludeFromRanking === true,
     });
   }
   return deputies;
@@ -302,6 +315,10 @@ async function countInterventions(deputies) {
       if (!idM) continue;
       const dep = deputies.get(idM[1]);
       if (!dep) continue; // ministre, fonctionnaire… pas un député en exercice
+      if (dep.excludeFromRanking) continue;
+      const qualityM = body.match(/<qualite(?:\s[^>]*)?>([\s\S]*?)<\/qualite>/);
+      const quality = qualityM ? stripTags(qualityM[1]) : "";
+      if (isExcludedRoleQuality(quality)) continue;
 
       const texteM = body.match(/<texte[^>]*>([\s\S]*?)<\/texte>/);
       if (!texteM) continue;
@@ -361,7 +378,7 @@ async function main() {
   const recentWeeks = weeklySeries.slice(-8).map((w) => w.debut);
 
   const list = [...deputies.values()]
-    .filter((d) => d.interventions > 0 || d.commissions.length > 0)
+    .filter((d) => !d.excludeFromRanking && (d.interventions > 0 || d.commissions.length > 0))
     .map((d) => ({
       id: d.id,
       civ: d.civ,
@@ -400,8 +417,14 @@ async function main() {
     },
     methodologie: {
       unite: "paragraphes de prise de parole attribués à un député en exercice (≥ 5 mots)",
-      exclusions: ["didascalies et indications de séance", "ouvertures/clôtures de séance sans débat", "orateurs non députés (ministres, rapporteurs hors AN)"],
-      limites: ["les interventions du/de la président(e) de séance (député[e]) sont comptées", "le thème est déduit du point de l'ordre du jour, pas du contenu du discours"],
+      exclusions: [
+        "didascalies et indications de séance",
+        "ouvertures/clôtures de séance sans débat",
+        "orateurs non députés (ministres, fonctionnaires)",
+        "interventions étiquetées rapporteur ou président de commission dans les comptes rendus",
+        "toutes les interventions de Yaël Braun-Pivet, présidente de l'Assemblée nationale",
+      ],
+      limites: ["les interventions des autres président(e)s de séance (député[e]s) sont comptées", "le thème est déduit du point de l'ordre du jour, pas du contenu du discours"],
     },
     themes: Object.entries(themeTotals).sort((a, b) => b[1] - a[1]),
     semaines: weeklySeries,
