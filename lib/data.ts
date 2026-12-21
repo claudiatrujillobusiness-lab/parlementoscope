@@ -37,6 +37,7 @@ export type Deputy = {
   role: string | null;
   total: number;
   topics: string[];
+  themeCounts: Record<string, number>;
   commissionNames: string[];
   recent: number[];
 };
@@ -57,6 +58,7 @@ export const deputies: Deputy[] = data.deputes.map((d) => ({
   topics: Object.entries(d.themes)
     .filter(([t, n]) => n > 0 && t !== "Autres" && t !== "Procédure de séance")
     .map(([t]) => t),
+  themeCounts: d.themes,
   commissionNames: d.commissions,
   recent: d.semainesRecentes,
 }));
@@ -68,8 +70,6 @@ const commissionNames = [...new Set(deputies.flatMap((d) => d.commissionNames))]
   a.localeCompare(b, "fr")
 );
 export const commissions = ["Toutes les commissions", ...commissionNames];
-
-export const periodLabel = `${data.couverture.datePremiereSeance.slice(0, 10)} → ${data.couverture.dateDerniereSeance.slice(0, 10)}`;
 
 /** Série hebdomadaire complète (trous = semaines sans séance). */
 export const weeks: { debut: string; fin: string; total: number }[] = data.semaines;
