@@ -152,7 +152,7 @@ h1 {
 
 .table-head {
   display: flex;
-  align-items: end;
+  align-items: flex-end;
   justify-content: space-between;
   padding: 26px 0 14px;
 }
@@ -205,7 +205,7 @@ h1 {
 
 /* ---------- Table ---------- */
 .table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; text-align: left; min-width: 680px; }
+table { width: 100%; border-collapse: collapse; text-align: left; min-width: 900px; }
 
 th {
   color: var(--muted);
@@ -268,8 +268,12 @@ td small.role {
   flex: none;
 }
 
-.week-cell { display: flex; align-items: center; gap: 10px; }
-.week-num { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; min-width: 34px; text-align: right; }
+.month-cell { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.month-num { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; min-width: 34px; text-align: right; }
+.location-cell { max-width: 250px; }
+.location-cell strong { display: block; font-size: 12px; line-height: 1.35; }
+.location-cell small { line-height: 1.35; }
+.location-cell .location-type { color: var(--accent); font-size: 11px; }
 
 .empty { text-align: center; color: var(--muted); padding: 44px; font-size: 14px; }
 

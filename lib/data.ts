@@ -1,6 +1,13 @@
 import raw from "@/data/parlementoscope.json";
 import { idsExclusDesClassements } from "@/lib/roles";
 
+type Location = {
+  type: "pleniere" | "commission";
+  nom: string;
+  sujet: string | null;
+  total: number;
+};
+
 type RawDeputy = {
   id: string;
   civ: string;
@@ -12,8 +19,13 @@ type RawDeputy = {
   role: string | null;
   commissions: string[];
   interventions: number;
+  interventionsPleniere: number;
+  interventionsCommission: number;
   themes: Record<string, number>;
-  semainesRecentes: number[];
+  commissionsParlees: Record<string, number>;
+  localisations: Location[];
+  lieuPrincipal: Location | null;
+  moisRecents: number[];
 };
 
 const data = raw as unknown as {
@@ -23,10 +35,17 @@ const data = raw as unknown as {
     seancesAnalysees: number;
     datePremiereSeance: string;
     dateDerniereSeance: string;
+    reunionsCommissionAnalysees: number;
+    comptesRendusCommissionAvecDiscours: number;
+    comptesRendusCommissionSansDiscours: number;
+    comptesRendusCommissionIndisponibles: number;
     interventionsComptees: number;
+    interventionsPleniere: number;
+    interventionsCommission: number;
+    paragraphesQuestionsGouvernementExclus: number;
   };
   themes: [string, number][];
-  semaines: { debut: string; fin: string; total: number }[];
+  mois: { debut: string; fin: string; total: number }[];
   deputes: RawDeputy[];
 };
 
@@ -40,6 +59,8 @@ export type Deputy = {
   topics: string[];
   themeCounts: Record<string, number>;
   commissionNames: string[];
+  commissionsParlees: Record<string, number>;
+  lieuPrincipal: Location | null;
   recent: number[];
 };
 
@@ -57,14 +78,16 @@ export const deputies: Deputy[] = data.deputes.filter((d) => !idsExclusDesClasse
   role: d.role,
   total: d.interventions,
   topics: Object.entries(d.themes)
-    .filter(([t, n]) => n > 0 && t !== "Autres" && t !== "Procédure de séance")
-    .map(([t]) => t),
+    .filter(([theme, count]) => count > 0 && theme !== "Autres" && theme !== "Procédure de séance")
+    .map(([theme]) => theme),
   themeCounts: d.themes,
   commissionNames: d.commissions,
-  recent: d.semainesRecentes,
+  commissionsParlees: d.commissionsParlees,
+  lieuPrincipal: d.lieuPrincipal,
+  recent: d.moisRecents,
 }));
 
-const themeNames = data.themes.map(([t]) => t).filter((t) => t !== "Autres");
+const themeNames = data.themes.map(([theme]) => theme).filter((theme) => theme !== "Autres");
 export const topics = ["Toutes les thématiques", ...themeNames];
 
 const commissionNames = [...new Set(deputies.flatMap((d) => d.commissionNames))].sort((a, b) =>
@@ -72,29 +95,31 @@ const commissionNames = [...new Set(deputies.flatMap((d) => d.commissionNames))]
 );
 export const commissions = ["Toutes les commissions", ...commissionNames];
 
-/** Série hebdomadaire complète (trous = semaines sans séance). */
-export const weeks: { debut: string; fin: string; total: number }[] = data.semaines;
+const commissionSpeechNames = [...new Set(deputies.flatMap((d) => Object.keys(d.commissionsParlees)))].sort((a, b) =>
+  a.localeCompare(b, "fr")
+);
+export const commissionsParolees = ["Toutes les commissions", ...commissionSpeechNames];
 
-/** 12 dernières semaines, pour le graphique. */
-export const recentWeeks = weeks.slice(-12);
+export const months: { debut: string; fin: string; total: number }[] = data.mois;
 
-/** Dernière semaine avec des données + comparaison semaine précédente. */
-export const latestWeek = (() => {
-  const last = weeks.at(-1);
-  const prev = weeks.at(-2);
+export const recentMonths = months.slice(-12);
+
+export const latestMonth = (() => {
+  const last = months.at(-1);
+  const previous = months.at(-2);
   if (!last) return null;
   return {
     debut: last.debut,
     fin: last.fin,
     total: last.total,
-    previous: prev?.total ?? 0,
-    delta: last.total - (prev?.total ?? 0),
+    previous: previous?.total ?? 0,
+    delta: last.total - (previous?.total ?? 0),
   };
 })();
 
-const MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 
-export function shortDate(iso: string) {
-  const [, m, d] = iso.split("-");
-  return `${Number(d)} ${MONTHS[Number(m) - 1]}`;
+export function monthLabel(iso: string) {
+  const [year, month] = iso.split("-");
+  return `${MONTHS[Number(month) - 1]} ${year}`;
 }
