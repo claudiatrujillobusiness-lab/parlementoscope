@@ -147,11 +147,7 @@ async function loadDeputies() {
   const organeDir = path.join(amoDir, "json", "organe");
 
   // rôles mis à la main (ex. président·e de l'Assemblée), absents de l'AMO10
-  try {
-    ROLES = JSON.parse(await readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "roles.json"), "utf8"));
-  } catch {
-    ROLES = {};
-  }
+  ROLES = JSON.parse(await readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "roles.json"), "utf8"));
 
   // Organes: uid -> {libelle, type}
   const organes = new Map();

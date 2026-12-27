@@ -2,24 +2,42 @@
 
 Observatoire citoyen de l’activité parlementaire des députés de l’Assemblée nationale française.
 
-## État du projet
+## Fonctionnalités
 
-Le site affiche désormais des **données réelles** : comptes rendus de séance publique de la 17e législature (Assemblée nationale, données ouvertes), agrégés par le pipeline `scripts/build-data.mjs` dans `data/parlementoscope.json`.
+- Classement des députés selon leurs prises de parole en séance publique de la 17e législature.
+- Classement des députés selon le nombre de dossiers de lois et projets de loi pour lesquels ils ont été nommés rapporteur officiel.
+- Recherche par nom, groupe ou département.
+- Filtres par thématique et par commission permanente.
+- Méthodologie documentée et scripts de génération réexécutables.
 
-## Mettre à jour les données
+Yaël Braun-Pivet, présidente de l’Assemblée nationale, est exclue des classements des prises de parole et des rapporteurs, en raison de sa fonction institutionnelle.
+
+## Mise à jour des données
 
 ```bash
 node scripts/build-data.mjs
+node scripts/build-rapporteurs.mjs
 ```
 
-Télécharge les jeux de données officiels (comptes rendus Syceron + AMO10), agrège les prises de parole par député (thématiques, commissions, groupes) et réécrit `data/parlementoscope.json`. Committer le JSON généré ; le site est statique et se redéploie à chaque push.
+Le premier script télécharge les comptes rendus de séance et les données AMO10, puis réécrit `data/parlementoscope.json`. Le second télécharge les dossiers législatifs et les données AMO10, puis réécrit `data/rapporteurs.json`.
 
-## Fonctionnalités
+Les exclusions manuelles, notamment celle de la présidente de l’Assemblée nationale, sont définies dans `data/roles.json`.
 
-- Classement des députés par prises de parole en séance publique (17e législature)
-- Recherche par nom, groupe ou département
-- Filtres thématiques (déduits des points de l'ordre du jour) et par commission permanente
-- Méthodologie documentée et pipeline réexécutable publiquement
+### Méthode du classement des rapporteurs
+
+- L’unité de comptage est le dossier législatif distinct par député.
+- Seules les nominations avec le type exact « rapporteur » sont retenues.
+- Les nominations « rapporteur pour avis », « rapporteur spécial » et « rapporteur général » sont exclues.
+- Les nominations de l’Assemblée nationale et de la commission mixte paritaire sont incluses ; celles du Sénat sont exclues.
+- Sont inclus les projets et propositions de loi, ainsi que les projets de ratification des traités et conventions.
+- Seuls les députés en exercice de la 17e législature sont classés.
+- La présidente de l’Assemblée nationale est exclue via `data/roles.json`.
+
+Sources officielles :
+
+- [Dossiers législatifs de l’Assemblée nationale](https://data.assemblee-nationale.fr/static/openData/repository/17/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip)
+- [Députés actifs, mandats et organes](https://data.assemblee-nationale.fr/static/openData/repository/17/amo/deputes_actifs_mandats_actifs_organes/AMO10_deputes_actifs_mandats_actifs_organes.json.zip)
+- [Comptes rendus de séance](https://data.assemblee-nationale.fr/static/openData/repository/17/vp/syceronbrut/syseron.xml.zip)
 
 ## Démarrer en local
 
@@ -30,7 +48,7 @@ npm install
 npm run dev
 ```
 
-Ouvrir http://localhost:3000.
+Ouvrir [http://localhost:3000](http://localhost:3000).
 
 Pour vérifier la compilation :
 
@@ -38,24 +56,16 @@ Pour vérifier la compilation :
 npm run build
 ```
 
-## Déploiement Vercel
+## Déploiement sur Vercel
 
-1. Importer ce dossier dans un nouveau dépôt GitHub, ou remplacer les fichiers du dépôt existant après sauvegarde.
-2. Dans Vercel, importer le dépôt GitHub.
-3. Framework : Next.js ; commande de build : `npm run build`.
-4. Aucun secret ni variable d'environnement n'est nécessaire pour le prototype.
+1. Importer le dépôt GitHub dans Vercel.
+2. Choisir Next.js et la commande de compilation `npm run build`.
+3. Aucune variable d’environnement ni secret n’est nécessaire pour le fonctionnement actuel.
 
-## Modèle de données proposé
+## Schéma de données
 
-Voir `sql/schema.sql`. Les tables `thematiques` contiennent le référentiel des sujets ; `intervention_thematiques` relie chaque intervention à un ou plusieurs sujets (relation plusieurs-à-plusieurs).
+Voir `sql/schema.sql`. Les tables `thematiques` contiennent le référentiel des sujets ; `intervention_thematiques` relie chaque intervention à un ou plusieurs sujets.
 
-## Sources envisagées
+## Limites de la méthode
 
-- Assemblée nationale : https://www.assemblee-nationale.fr/
-- Tricoteuses : https://www.tricoteuses.fr/assemblee
-
-Les règles de comptage sont documentées dans `scripts/build-data.mjs` (en-tête) et affichées sur le site. Elles seront affinées avant toute interprétation politique des classements.
-
-## Méthodologie à finaliser
-
-Ne pas assimiler automatiquement nombre d'interventions, temps de parole, présence, amendements et activité en commission. Définir les unités de comptage, traiter les doublons et publier la période couverte. Les interventions en séance et en commission doivent rester distinguables.
+Ne pas assimiler automatiquement nombre d’interventions, temps de parole, présence, amendements et activité en commission. Les interventions en séance et en commission doivent rester distinguables. Les classements doivent être lus avec leur périmètre et leurs règles de comptage.

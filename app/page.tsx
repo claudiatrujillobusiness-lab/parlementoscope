@@ -9,6 +9,7 @@ import {
   shortDate,
   topics,
 } from "@/lib/data";
+import { metaRapporteurs, rapporteurs } from "@/lib/rapporteurs";
 
 const PER_PAGE = 15;
 
@@ -35,6 +36,7 @@ export default function Home() {
   const [page, setPage] = useState(1);
   const [rankTopic, setRankTopic] = useState(topics[1] ?? topics[0]);
   const [rankCommission, setRankCommission] = useState(commissions[0]);
+  const [rapporteurPage, setRapporteurPage] = useState(1);
 
   const filtered = useMemo(() => deputies
     .filter(d => topic === topics[0] || d.topics.includes(topic))
@@ -61,6 +63,10 @@ export default function Home() {
     .sort((a, b) => metric(b) - metric(a))
     .slice(0, 10),
     [rankCommission]);
+
+  const rapporteurPageCount = Math.max(1, Math.ceil(rapporteurs.length / PER_PAGE));
+  const safeRapporteurPage = Math.min(rapporteurPage, rapporteurPageCount);
+  const visibleRapporteurs = rapporteurs.slice((safeRapporteurPage - 1) * PER_PAGE, safeRapporteurPage * PER_PAGE);
 
   return <main className="shell">
     <header className="topbar">
@@ -124,7 +130,7 @@ export default function Home() {
         </table>
       </div>
 
-      <nav className="pager" aria-label="Pagination">
+      <nav className="pager" aria-label="Navigation entre les pages">
         <button className="pager-btn" disabled={safePage <= 1} onClick={() => setPage(safePage - 1)}>← Précédent</button>
         <span className="pager-info">{filtered.length === 0 ? "—" : <>Députés {(safePage - 1) * PER_PAGE + 1}–{Math.min(safePage * PER_PAGE, filtered.length)} sur {filtered.length.toLocaleString("fr-FR")}</>}</span>
         <button className="pager-btn" disabled={safePage >= pageCount} onClick={() => setPage(safePage + 1)}>Suivant →</button>
@@ -134,7 +140,7 @@ export default function Home() {
 
     <section className="top10">
       <section className="panel">
-        <p className="eyebrow">TOP 10 · PAR THÉMATIQUE</p>
+        <p className="eyebrow">10 PREMIERS · PAR THÉMATIQUE</p>
         <label className="rank-select">Thématique
           <select value={rankTopic} onChange={e => setRankTopic(e.target.value)}>{topics.map(x => <option key={x}>{x}</option>)}</select>
         </label>
@@ -151,7 +157,7 @@ export default function Home() {
       </section>
 
       <section className="panel">
-        <p className="eyebrow">TOP 10 · PAR COMMISSION</p>
+        <p className="eyebrow">10 PREMIERS · PAR COMMISSION</p>
         <label className="rank-select">Commission
           <select value={rankCommission} onChange={e => setRankCommission(e.target.value)}>{commissions.map(x => <option key={x}>{x}</option>)}</select>
         </label>
@@ -168,12 +174,39 @@ export default function Home() {
       </section>
     </section>
 
-    <section className="method">
-      <div><p className="eyebrow">TRANSPARENCE</p><h2>Une méthode vérifiable, pas une note opaque.</h2></div>
-      <p>Les données proviennent exclusivement des comptes rendus de séance publiques de l'Assemblée nationale (17e législature). Les orateurs non députés (ministres, fonctionnaires) ne sont pas comptés. Les interventions étiquetées « rapporteur » ou « président de commission » dans les comptes rendus sont exclues, ainsi que toutes celles de Yaël Braun-Pivet, présidente de l'Assemblée nationale. Les autres limites de la méthode sont documentées et le pipeline est réexécutable publiquement via <code>node scripts/build-data.mjs</code>.</p>
+    <section className="panel rapporteurs-panel">
+      <div className="table-head">
+        <div>
+          <p className="eyebrow">CLASSEMENT DES RAPPORTEURS</p>
+          <h2>Lois et projets de loi</h2>
+        </div>
+      </div>
+      <p className="rapporteurs-intro">Députés en exercice de la 17e législature classés selon le nombre de dossiers de lois et projets de loi pour lesquels ils ont été nommés rapporteur officiel. La présidente de l'Assemblée nationale est exclue de ce classement.</p>
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>Rang</th><th>Député</th><th>Groupe</th><th>Dossiers de loi</th></tr></thead>
+          <tbody>{visibleRapporteurs.map((d, i) => <tr key={d.id}>
+            <td className="rank">{(safeRapporteurPage - 1) * PER_PAGE + i + 1}</td>
+            <td><strong>{d.name}</strong><small>{d.department}</small></td>
+            <td><GroupPill group={d.group} /></td>
+            <td className="number">{d.total.toLocaleString("fr-FR")}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+      <nav className="pager" aria-label="Navigation entre les pages">
+        <button className="pager-btn" disabled={safeRapporteurPage <= 1} onClick={() => setRapporteurPage(safeRapporteurPage - 1)}>← Précédent</button>
+        <span className="pager-info">Députés {(safeRapporteurPage - 1) * PER_PAGE + 1}–{Math.min(safeRapporteurPage * PER_PAGE, rapporteurs.length)} sur {rapporteurs.length.toLocaleString("fr-FR")}</span>
+        <button className="pager-btn" disabled={safeRapporteurPage >= rapporteurPageCount} onClick={() => setRapporteurPage(safeRapporteurPage + 1)}>Suivant →</button>
+      </nav>
+      <p className="footnote">Un dossier est compté une fois par député, même en cas de nominations multiples. Seules les nominations avec le type « rapporteur » sont retenues ; les rapporteurs pour avis, spéciaux et généraux sont exclus. Les résolutions, missions d'information et commissions d'enquête ne sont pas incluses. Yaël Braun-Pivet, présidente de l'Assemblée nationale, est exclue des classements des prises de parole et des rapporteurs. {metaRapporteurs.couverture.deputesClasses.toLocaleString("fr-FR")} députés classés à partir de {metaRapporteurs.couverture.dossiersLegislatifsAnalyses.toLocaleString("fr-FR")} dossiers législatifs examinés. Méthodologie détaillée dans <code>scripts/build-rapporteurs.mjs</code>.</p>
     </section>
 
-    <footer><span>PARLEMENTOSCOPE</span><span>Données réelles · Assemblée nationale · Comptes rendus publics</span></footer>
+    <section className="method">
+      <div><p className="eyebrow">TRANSPARENCE</p><h2>Une méthode vérifiable, pas une note opaque.</h2></div>
+      <p>Les données proviennent des comptes rendus de séance publique et des dossiers législatifs officiels de l'Assemblée nationale (17e législature). Pour les prises de parole, les orateurs non députés (ministres, fonctionnaires) ne sont pas comptés, ainsi que les interventions étiquetées « rapporteur » ou « président de commission ». Yaël Braun-Pivet, présidente de l'Assemblée nationale, est exclue des classements des prises de parole et des rapporteurs, en raison de sa fonction institutionnelle. Pour le classement des rapporteurs, chaque dossier est compté une fois par député, uniquement pour les nominations avec le type « rapporteur » ; les autres rôles sont exclus. Les limites de la méthode sont documentées et les scripts de génération sont réexécutables publiquement via <code>node scripts/build-data.mjs</code> et <code>node scripts/build-rapporteurs.mjs</code>.</p>
+    </section>
+
+    <footer><span>PARLEMENTOSCOPE</span><span>Données officielles · Assemblée nationale · Comptes rendus et dossiers législatifs</span></footer>
   </main>;
 }
 

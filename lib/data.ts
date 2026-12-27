@@ -1,4 +1,5 @@
 import raw from "@/data/parlementoscope.json";
+import { idsExclusDesClassements } from "@/lib/roles";
 
 type RawDeputy = {
   id: string;
@@ -48,7 +49,7 @@ export const meta = {
   couverture: data.couverture,
 };
 
-export const deputies: Deputy[] = data.deputes.map((d) => ({
+export const deputies: Deputy[] = data.deputes.filter((d) => !idsExclusDesClassements.has(d.id)).map((d) => ({
   id: d.id,
   name: d.nom,
   group: d.groupeAbrev ?? d.groupe ?? "Sans groupe",
