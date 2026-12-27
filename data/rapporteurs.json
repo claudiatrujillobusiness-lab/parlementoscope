@@ -1,0 +1,2083 @@
+{
+ "dateGeneration": "2026-12-27T17:49:27.654Z",
+ "legislature": 17,
+ "source": {
+  "nom": "Assemblée nationale — dossiers législatifs et députés actifs (données ouvertes)",
+  "dossiersLegislatifs": "https://data.assemblee-nationale.fr/static/openData/repository/17/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip",
+  "deputesActifs": "https://data.assemblee-nationale.fr/static/openData/repository/17/amo/deputes_actifs_mandats_actifs_organes/AMO10_deputes_actifs_mandats_actifs_organes.json.zip"
+ },
+ "couverture": {
+  "dossiersLegislatifsAnalyses": 2541,
+  "dossiersAvecRapporteurOfficiel": 370,
+  "deputesClasses": 255,
+  "acteursNonRetenus": 87
+ },
+ "methodologie": {
+  "unite": "dossier législatif distinct par député",
+  "roleRetenu": "rapporteur",
+  "chambresRetenues": [
+   "Assemblée nationale",
+   "commission mixte paritaire"
+  ],
+  "proceduresRetenues": [
+   "Projet de loi de financement de la sécurité sociale",
+   "Projet de loi de finances de l'année",
+   "Projet de loi de finances rectificative",
+   "Projet de loi ordinaire",
+   "Projet de loi relative aux résultats de la gestion et portant approbation des comptes",
+   "Projet de ratification des traités et conventions",
+   "Projet ou proposition de loi constitutionnelle",
+   "Projet ou proposition de loi organique",
+   "Proposition de loi ordinaire",
+   "Proposition de loi présentée en application de l'article 11 de la Constitution"
+  ],
+  "exclusions": [
+   "les nominations « rapporteur pour avis », « rapporteur spécial » et « rapporteur général »",
+   "les résolutions, missions d'information, commissions d'enquête et autres procédures non législatives",
+   "les acteurs sans mandat de député en exercice de la 17e législature",
+   "la présidente de l'Assemblée nationale, Yaël Braun-Pivet, via data/roles.json"
+  ]
+ },
+ "deputes": [
+  {
+   "id": "PA642847",
+   "nom": "Thibault Bazin",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Meurthe-et-Moselle",
+   "dossiersRapporteur": 8
+  },
+  {
+   "id": "PA346782",
+   "nom": "Philippe Juvin",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Hauts-de-Seine",
+   "dossiersRapporteur": 6
+  },
+  {
+   "id": "PA805166",
+   "nom": "Anne Bergantz",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Yvelines",
+   "dossiersRapporteur": 5
+  },
+  {
+   "id": "PA718784",
+   "nom": "Éric Pauget",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Alpes-Maritimes",
+   "dossiersRapporteur": 5
+  },
+  {
+   "id": "PA266797",
+   "nom": "Philippe Gosselin",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Manche",
+   "dossiersRapporteur": 5
+  },
+  {
+   "id": "PA842311",
+   "nom": "Vincent Caure",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Français établis hors de France",
+   "dossiersRapporteur": 5
+  },
+  {
+   "id": "PA267780",
+   "nom": "Agnès Firmin Le Bodo",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Seine-Maritime",
+   "dossiersRapporteur": 4
+  },
+  {
+   "id": "PA942",
+   "nom": "Charles de Courson",
+   "groupe": "Libertés, Indépendants, Outre-mer et Territoires",
+   "groupeAbrev": "LIOT",
+   "departement": "Marne",
+   "dossiersRapporteur": 4
+  },
+  {
+   "id": "PA796078",
+   "nom": "Estelle Youssouffa",
+   "groupe": "Libertés, Indépendants, Outre-mer et Territoires",
+   "groupeAbrev": "LIOT",
+   "departement": "Mayotte",
+   "dossiersRapporteur": 4
+  },
+  {
+   "id": "PA721296",
+   "nom": "Guillaume Gouffier Valente",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Val-de-Marne",
+   "dossiersRapporteur": 4
+  },
+  {
+   "id": "PA721584",
+   "nom": "Jean Terlier",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Tarn",
+   "dossiersRapporteur": 4
+  },
+  {
+   "id": "PA817203",
+   "nom": "Laure Miller",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Marne",
+   "dossiersRapporteur": 4
+  },
+  {
+   "id": "PA721474",
+   "nom": "Stéphane Viry",
+   "groupe": "Libertés, Indépendants, Outre-mer et Territoires",
+   "groupeAbrev": "LIOT",
+   "departement": "Vosges",
+   "dossiersRapporteur": 4
+  },
+  {
+   "id": "PA719388",
+   "nom": "Annaïg Le Meur",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Finistère",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA722102",
+   "nom": "Annie Vidal",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Seine-Maritime",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA721486",
+   "nom": "Christophe Naegelen",
+   "groupe": "Libertés, Indépendants, Outre-mer et Territoires",
+   "groupeAbrev": "LIOT",
+   "departement": "Vosges",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA794234",
+   "nom": "François Gernigon",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Maine-et-Loire",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA793736",
+   "nom": "Hadrien Clouet",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Haute-Garonne",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA794830",
+   "nom": "Hubert Ott",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Haut-Rhin",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA794686",
+   "nom": "Marianne Maximi",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Puy-de-Dôme",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA795010",
+   "nom": "Marie-Charlotte Garin",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Rhône",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA721234",
+   "nom": "Maud Petit",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Val-de-Marne",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA841431",
+   "nom": "Nathalie Colin-Oesterlé",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Moselle",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA608416",
+   "nom": "Patrick Hetzel",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Bas-Rhin",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA840955",
+   "nom": "Pierre Pribetich",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Côte-d'Or",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA267200",
+   "nom": "Sébastien Huyghe",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Nord",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA795430",
+   "nom": "Stéphane Delautrette",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Haute-Vienne",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA721426",
+   "nom": "Véronique Riotton",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Haute-Savoie",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA722336",
+   "nom": "Vincent Thiébaut",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Bas-Rhin",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA794278",
+   "nom": "Xavier Albertini",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Marne",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA794038",
+   "nom": "Yannick Neuder",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Isère",
+   "dossiersRapporteur": 3
+  },
+  {
+   "id": "PA793744",
+   "nom": "Anne Stambach-Terrenoir",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Haute-Garonne",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA774954",
+   "nom": "Anne-Laure Blin",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Maine-et-Loire",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA795164",
+   "nom": "Aurélie Trouvé",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Seine-Saint-Denis",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA840983",
+   "nom": "Bartolomé Lenoir",
+   "groupe": "Union des droites pour la République",
+   "groupeAbrev": "UDR",
+   "departement": "Creuse",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA795730",
+   "nom": "Bastien Marchive",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Deux-Sèvres",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA842211",
+   "nom": "Béatrice Bellay",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Martinique",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA840997",
+   "nom": "Benoît Biteau",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Charente-Maritime",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA719032",
+   "nom": "Bertrand Bouyx",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Calvados",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA720190",
+   "nom": "Bertrand Sorre",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Manche",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA721612",
+   "nom": "Carole Guillerm",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Hauts-de-Seine",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA795046",
+   "nom": "Caroline Yadan",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Français établis hors de France",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA841893",
+   "nom": "Céline Thiébault-Martinez",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Seine-et-Marne",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA719024",
+   "nom": "Christophe Blanchet",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Calvados",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA841359",
+   "nom": "Constance de Pélichy",
+   "groupe": "Libertés, Indépendants, Outre-mer et Territoires",
+   "groupeAbrev": "LIOT",
+   "departement": "Loiret",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA345722",
+   "nom": "Constance Le Grip",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Hauts-de-Seine",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA840979",
+   "nom": "Corentin Le Fur",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Côtes-d'Armor",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA719890",
+   "nom": "Danielle Brulebois",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Jura",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA796018",
+   "nom": "Danielle Simonnet",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Paris",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA794702",
+   "nom": "Delphine Lingemann",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Puy-de-Dôme",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA720146",
+   "nom": "Denis Masséglia",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Maine-et-Loire",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA841919",
+   "nom": "Dieynaba Diop",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Yvelines",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA842271",
+   "nom": "Emmanuel Maurel",
+   "groupe": "Gauche Démocrate et Républicaine",
+   "groupeAbrev": "GDR",
+   "departement": "Val-d'Oise",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA719558",
+   "nom": "Erwan Balanant",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Finistère",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA796010",
+   "nom": "Frédéric Maillot",
+   "groupe": "Gauche Démocrate et Républicaine",
+   "groupeAbrev": "GDR",
+   "departement": "Réunion",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA842187",
+   "nom": "Gabrielle Cathala",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Val-d'Oise",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA840809",
+   "nom": "Gérault Verny",
+   "groupe": "Union des droites pour la République",
+   "groupeAbrev": "UDR",
+   "departement": "Bouches-du-Rhône",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA721816",
+   "nom": "Ian Boucard",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Territoire de Belfort",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA794854",
+   "nom": "Iñaki Echaniz",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Pyrénées-Atlantiques",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA267318",
+   "nom": "Jean-Carles Grelier",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Sarthe",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA794154",
+   "nom": "Jean-Claude Raux",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Loire-Atlantique",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA722366",
+   "nom": "Jean-Luc Fugit",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Rhône",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA2952",
+   "nom": "Jean-Luc Warsmann",
+   "groupe": "Libertés, Indépendants, Outre-mer et Territoires",
+   "groupeAbrev": "LIOT",
+   "departement": "Ardennes",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA720728",
+   "nom": "Jean-Paul Mattei",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Pyrénées-Atlantiques",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA719472",
+   "nom": "Jean-René Cazeneuve",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Gers",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA795868",
+   "nom": "Jean-Victor Castor",
+   "groupe": "Gauche Démocrate et Républicaine",
+   "groupeAbrev": "GDR",
+   "departement": "Guyane",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA722390",
+   "nom": "Josiane Corneloup",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Saône-et-Loire",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA712015",
+   "nom": "Julien Dive",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Aisne",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA841931",
+   "nom": "Laurent Mazaury",
+   "groupe": "Libertés, Indépendants, Outre-mer et Territoires",
+   "groupeAbrev": "LIOT",
+   "departement": "Yvelines",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA841701",
+   "nom": "Léa Balage El Mariky",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Paris",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA795318",
+   "nom": "Louis Boyard",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Val-de-Marne",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA794810",
+   "nom": "Louise Morel",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Bas-Rhin",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA720370",
+   "nom": "Ludovic Mendes",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Moselle",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA841955",
+   "nom": "Matthias Renault",
+   "groupe": "Rassemblement National",
+   "groupeAbrev": "RN",
+   "departement": "Somme",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA795240",
+   "nom": "Mereana Reid Arbelot",
+   "groupe": "Gauche Démocrate et Républicaine",
+   "groupeAbrev": "GDR",
+   "departement": "Polynésie Française",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA793094",
+   "nom": "Nicolas Ray",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Allier",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA605745",
+   "nom": "Nicolas Sansu",
+   "groupe": "Gauche Démocrate et Républicaine",
+   "groupeAbrev": "GDR",
+   "departement": "Cher",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA722162",
+   "nom": "Nicolas Turquois",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Vienne",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA609332",
+   "nom": "Olivier Faure",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Seine-et-Marne",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA795374",
+   "nom": "Pascal Lecamp",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Vienne",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA795664",
+   "nom": "Paul Midy",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Essonne",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA719286",
+   "nom": "Paul-André Colombani",
+   "groupe": "Libertés, Indépendants, Outre-mer et Territoires",
+   "groupeAbrev": "LIOT",
+   "departement": "Corse-du-Sud",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA721984",
+   "nom": "Philippe Latombe",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Vendée",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA795864",
+   "nom": "Pierre Cazeneuve",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Hauts-de-Seine",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA722070",
+   "nom": "Pierre Henriet",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Vendée",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA841295",
+   "nom": "Pierrick Courbon",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Loire",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA610968",
+   "nom": "Pouria Amirshahi",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Paris",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA794494",
+   "nom": "Roger Vicot",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Nord",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA841717",
+   "nom": "Sandrine Runel",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Rhône",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA719640",
+   "nom": "Sophie Mette",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Gironde",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA736201",
+   "nom": "Sophie Taillé-Polian",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Val-de-Marne",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA720838",
+   "nom": "Soumya Bourouaha",
+   "groupe": "Gauche Démocrate et Républicaine",
+   "groupeAbrev": "GDR",
+   "departement": "Seine-Saint-Denis",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA841471",
+   "nom": "Stéphane Hablot",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Meurthe-et-Moselle",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA719968",
+   "nom": "Sylvie Bonnet",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Loire",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA794322",
+   "nom": "Thomas Ménagé",
+   "groupe": "Rassemblement National",
+   "groupeAbrev": "RN",
+   "departement": "Loiret",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA720430",
+   "nom": "Ugo Bernalicis",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Nord",
+   "dossiersRapporteur": 2
+  },
+  {
+   "id": "PA841067",
+   "nom": "Alexandre Allegret-Pilot",
+   "groupe": "Union des droites pour la République",
+   "groupeAbrev": "UDR",
+   "departement": "Gard",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794030",
+   "nom": "Alexis Jolly",
+   "groupe": "Rassemblement National",
+   "groupeAbrev": "RN",
+   "departement": "Isère",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841151",
+   "nom": "Alix Fruchon",
+   "groupe": "Libertés, Indépendants, Outre-mer et Territoires",
+   "groupeAbrev": "LIOT",
+   "departement": "Indre",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795200",
+   "nom": "Alma Dufour",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Seine-Maritime",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA721024",
+   "nom": "Anne Genetet",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Français établis hors de France",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795026",
+   "nom": "Anne-Cécile Violland",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Haute-Savoie",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795746",
+   "nom": "Antoine Léaument",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Essonne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794118",
+   "nom": "Antoine Vermorel",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Loire",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841885",
+   "nom": "Arnaud Bonnet",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Seine-et-Marne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841091",
+   "nom": "Arnaud Simion",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Haute-Garonne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793394",
+   "nom": "Arthur Delaporte",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Calvados",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793214",
+   "nom": "Audrey Abadie-Amiel",
+   "groupe": "Libertés, Indépendants, Outre-mer et Territoires",
+   "groupeAbrev": "LIOT",
+   "departement": "Ariège",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA720952",
+   "nom": "Aurélien Taché",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Val-d'Oise",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA842263",
+   "nom": "Ayda Hadizadeh",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Val-d'Oise",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA721844",
+   "nom": "Béatrice Piron",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Yvelines",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA720362",
+   "nom": "Belkhir Belhaddad",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Moselle",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795636",
+   "nom": "Benjamin Lucas-Lundy",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Yvelines",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA721336",
+   "nom": "Blandine Brocard",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Rhône",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841713",
+   "nom": "Boris Tavernier",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Rhône",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA643184",
+   "nom": "Brigitte Klinkert",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Haut-Rhin",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA720446",
+   "nom": "Brigitte Liso",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Nord",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA840159",
+   "nom": "Bruno Clavet",
+   "groupe": "Rassemblement National",
+   "groupeAbrev": "RN",
+   "departement": "Pas-de-Calais",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA840947",
+   "nom": "Catherine Hervieu",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Côte-d'Or",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841853",
+   "nom": "Céline Hervieu",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Paris",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841595",
+   "nom": "Cendrine Chazé",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Orne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA643192",
+   "nom": "Chantal Jourdan",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Orne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841207",
+   "nom": "Charles Alloncle",
+   "groupe": "Union des droites pour la République",
+   "groupeAbrev": "UDR",
+   "departement": "Hérault",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793980",
+   "nom": "Charles Fournier",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Indre-et-Loire",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795528",
+   "nom": "Charles Rodwell",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Yvelines",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794802",
+   "nom": "Charles Sitzenstuhl",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Bas-Rhin",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA643143",
+   "nom": "Christian Baptiste",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Guadeloupe",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793780",
+   "nom": "Christine Arrighi",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Haute-Garonne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794718",
+   "nom": "Christine Engrand",
+   "groupe": "Non inscrit",
+   "groupeAbrev": "NI",
+   "departement": "Pas-de-Calais",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793672",
+   "nom": "Christine Loir",
+   "groupe": "Rassemblement National",
+   "groupeAbrev": "RN",
+   "departement": "Eure",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794206",
+   "nom": "Christophe Marion",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Loir-et-Cher",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841367",
+   "nom": "Christophe Proença",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Lot",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA588884",
+   "nom": "Clémentine Autain",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Seine-Saint-Denis",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA608264",
+   "nom": "Colette Capdevielle",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Pyrénées-Atlantiques",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA719512",
+   "nom": "Corinne Vignon",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Haute-Garonne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA722374",
+   "nom": "Cyrille Isaac-Sibille",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Rhône",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841419",
+   "nom": "Damien Girard",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Morbihan",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795422",
+   "nom": "Damien Maudet",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Haute-Vienne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA719798",
+   "nom": "Daniel Labaronne",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Indre-et-Loire",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793796",
+   "nom": "David Taupiac",
+   "groupe": "Libertés, Indépendants, Outre-mer et Territoires",
+   "groupeAbrev": "LIOT",
+   "departement": "Gers",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795876",
+   "nom": "Davy Rimane",
+   "groupe": "Gauche Démocrate et Républicaine",
+   "groupeAbrev": "GDR",
+   "departement": "Guyane",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA719404",
+   "nom": "Didier Le Gac",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Finistère",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794838",
+   "nom": "Didier Lemaire",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Haut-Rhin",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA2940",
+   "nom": "Dominique Voynet",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Doubs",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA840175",
+   "nom": "Dorine Bregman",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Paris",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA796106",
+   "nom": "Édouard Bénard",
+   "groupe": "Gauche Démocrate et Républicaine",
+   "groupeAbrev": "GDR",
+   "departement": "Seine-Maritime",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795108",
+   "nom": "Élise Leboucher",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Sarthe",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA721896",
+   "nom": "Elsa Faucillon",
+   "groupe": "Gauche Démocrate et Républicaine",
+   "groupeAbrev": "GDR",
+   "departement": "Hauts-de-Seine",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795998",
+   "nom": "Émeline K/Bidi",
+   "groupe": "Gauche Démocrate et Républicaine",
+   "groupeAbrev": "GDR",
+   "departement": "Réunion",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841377",
+   "nom": "Emeline Rey-Rinchet",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Lot-et-Garonne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA721410",
+   "nom": "Émilie Bonnivard",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Savoie",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA642695",
+   "nom": "Éric Bothorel",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Côtes-d'Armor",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795100",
+   "nom": "Éric Martineau",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Sarthe",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841769",
+   "nom": "Éric Michoux",
+   "groupe": "Union des droites pour la République",
+   "groupeAbrev": "UDR",
+   "departement": "Saône-et-Loire",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA610002",
+   "nom": "Eva Sas",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Paris",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA840829",
+   "nom": "Fabrice Barusseau",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Charente-Maritime",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795156",
+   "nom": "Fatiha Keloua Hachi",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Seine-Saint-Denis",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841813",
+   "nom": "Florence Herouin-Léautey",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Seine-Maritime",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795258",
+   "nom": "Frantz Gumbs",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Saint-Barthélemy et Saint-Martin",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793246",
+   "nom": "Frédéric Falcon",
+   "groupe": "Rassemblement National",
+   "groupeAbrev": "RN",
+   "departement": "Aude",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA842073",
+   "nom": "Gaëtan Dussausaye",
+   "groupe": "Rassemblement National",
+   "groupeAbrev": "RN",
+   "departement": "Vosges",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA719914",
+   "nom": "Geneviève Darrieussecq",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Landes",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA719338",
+   "nom": "Graziella Melchior",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Finistère",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA840143",
+   "nom": "Guillaume Florquin",
+   "groupe": "Rassemblement National",
+   "groupeAbrev": "RN",
+   "departement": "Nord",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA333285",
+   "nom": "Guillaume Garot",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Mayenne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA719372",
+   "nom": "Guillaume Kasbarian",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Eure-et-Loir",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794354",
+   "nom": "Hélène Laporte",
+   "groupe": "Rassemblement National",
+   "groupeAbrev": "RN",
+   "departement": "Lot-et-Garonne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793452",
+   "nom": "Hendrik Davi",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Bouches-du-Rhône",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793992",
+   "nom": "Henri Alfandari",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Indre-et-Loire",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794938",
+   "nom": "Idir Boumertit",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Rhône",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA720552",
+   "nom": "Isabelle Rauch",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Moselle",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA643089",
+   "nom": "Jean-Louis Thiériot",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Seine-et-Marne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA335612",
+   "nom": "Jean-Paul Lecoq",
+   "groupe": "Gauche Démocrate et Républicaine",
+   "groupeAbrev": "GDR",
+   "departement": "Seine-Maritime",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA610654",
+   "nom": "Jean-Philippe Nilor",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Martinique",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA607090",
+   "nom": "Jean-Pierre Vigier",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Haute-Loire",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794022",
+   "nom": "Jérémie Iordanoff",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Isère",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793398",
+   "nom": "Jérémie Patrier-Leitus",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Calvados",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA1567",
+   "nom": "Jérôme Guedj",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Essonne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA720992",
+   "nom": "Jiovanny William",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Martinique",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA840817",
+   "nom": "Joël Bruneau",
+   "groupe": "Libertés, Indépendants, Outre-mer et Territoires",
+   "groupeAbrev": "LIOT",
+   "departement": "Calvados",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794982",
+   "nom": "Julie Delpech",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Sarthe",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794710",
+   "nom": "Julien Brugerolles",
+   "groupe": "Gauche Démocrate et Républicaine",
+   "groupeAbrev": "GDR",
+   "departement": "Puy-de-Dôme",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794058",
+   "nom": "Justine Gruet",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Jura",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841315",
+   "nom": "Karim Benbrahim",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Loire-Atlantique",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA774962",
+   "nom": "Karine Lebon",
+   "groupe": "Gauche Démocrate et Républicaine",
+   "groupeAbrev": "GDR",
+   "departement": "Réunion",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA605782",
+   "nom": "Laurent Marcangeli",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Corse-du-Sud",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA719550",
+   "nom": "Liliana Tanguy",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Finistère",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA870009",
+   "nom": "Lionel Duparay",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Saône-et-Loire",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793298",
+   "nom": "Lionel Tivoli",
+   "groupe": "Rassemblement National",
+   "groupeAbrev": "RN",
+   "departement": "Alpes-Maritimes",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793194",
+   "nom": "Lionel Vuibert",
+   "groupe": "Non inscrit",
+   "groupeAbrev": "NI",
+   "departement": "Ardennes",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA719578",
+   "nom": "Loïc Prud'homme",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Gironde",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841613",
+   "nom": "Marc de Fleurian",
+   "groupe": "Rassemblement National",
+   "groupeAbrev": "RN",
+   "departement": "Pas-de-Calais",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795820",
+   "nom": "Marcellin Nadeau",
+   "groupe": "Gauche Démocrate et Républicaine",
+   "groupeAbrev": "GDR",
+   "departement": "Martinique",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793664",
+   "nom": "Marie Pochon",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Drôme",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA341981",
+   "nom": "Marie Récalde",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Gironde",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA342415",
+   "nom": "Marie-Noëlle Battistel",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Isère",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA335054",
+   "nom": "Marietta Karamanli",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Sarthe",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795900",
+   "nom": "Marine Hamelet",
+   "groupe": "Rassemblement National",
+   "groupeAbrev": "RN",
+   "departement": "Tarn-et-Garonne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA720892",
+   "nom": "Mathilde Panot",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Val-de-Marne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794166",
+   "nom": "Matthias Tavel",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Loire-Atlantique",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA720976",
+   "nom": "Max Mathiasin",
+   "groupe": "Libertés, Indépendants, Outre-mer et Territoires",
+   "groupeAbrev": "LIOT",
+   "departement": "Guadeloupe",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841395",
+   "nom": "Maxime Michelet",
+   "groupe": "Union des droites pour la République",
+   "groupeAbrev": "UDR",
+   "departement": "Marne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793816",
+   "nom": "Mélanie Thomin",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Finistère",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA719138",
+   "nom": "Michel Castellani",
+   "groupe": "Libertés, Indépendants, Outre-mer et Territoires",
+   "groupeAbrev": "LIOT",
+   "departement": "Haute-Corse",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA1630",
+   "nom": "Michel Herbillon",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Val-de-Marne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794094",
+   "nom": "Mickaël Bouloux",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Ille-et-Vilaine",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA757225",
+   "nom": "Mikaele Seo",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Wallis-et-Futuna",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793532",
+   "nom": "Murielle Lepvraud",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Côtes-d'Armor",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA721916",
+   "nom": "Natalia Pouzyreff",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Yvelines",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA720154",
+   "nom": "Nicole Dubré-Chirat",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Maine-et-Loire",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA720342",
+   "nom": "Nicole Le Peih",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Morbihan",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA721110",
+   "nom": "Nicole Sanquer",
+   "groupe": "Libertés, Indépendants, Outre-mer et Territoires",
+   "groupeAbrev": "LIOT",
+   "departement": "Polynésie Française",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA840939",
+   "nom": "Océane Godard",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Côte-d'Or",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA718674",
+   "nom": "Olga Givernet",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Ain",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA721764",
+   "nom": "Olivia Grégoire",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Paris",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA840773",
+   "nom": "Olivier Fayssat",
+   "groupe": "Union des droites pour la République",
+   "groupeAbrev": "UDR",
+   "departement": "Bouches-du-Rhône",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA840903",
+   "nom": "Paul Christophle",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Drôme",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795596",
+   "nom": "Paul Vannier",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Val-d'Oise",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841633",
+   "nom": "Peio Dufau",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Pyrénées-Atlantiques",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA796070",
+   "nom": "Perceval Gaillard",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Réunion",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA720560",
+   "nom": "Perrine Goulet",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Nièvre",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793624",
+   "nom": "Philippe Brun",
+   "groupe": "Non inscrit",
+   "groupeAbrev": "NI",
+   "departement": "Eure",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA643157",
+   "nom": "Philippe Naillet",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Réunion",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA718850",
+   "nom": "Pierre Cordier",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Ardennes",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793852",
+   "nom": "Pierre Meurin",
+   "groupe": "Rassemblement National",
+   "groupeAbrev": "RN",
+   "departement": "Gard",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841023",
+   "nom": "Pierre-Yves Cadalen",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Finistère",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795920",
+   "nom": "Prisca Thevenot",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Hauts-de-Seine",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793122",
+   "nom": "Romain Daubié",
+   "groupe": "Les Démocrates",
+   "groupeAbrev": "DEM",
+   "departement": "Ain",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795808",
+   "nom": "Sabrina Sebaihi",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Hauts-de-Seine",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794778",
+   "nom": "Sandra Regol",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Bas-Rhin",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795076",
+   "nom": "Sandrine Rousseau",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Paris",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA791824",
+   "nom": "Sarah Legrain",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Paris",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793708",
+   "nom": "Sébastien Peytavie",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Dordogne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841243",
+   "nom": "Sébastien Saint-Pasteur",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Gironde",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA791812",
+   "nom": "Sophia Chikirou",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Paris",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA840657",
+   "nom": "Sophie Ricourt Vaginay",
+   "groupe": "Union des droites pour la République",
+   "groupeAbrev": "UDR",
+   "departement": "Alpes-de-Haute-Provence",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA842013",
+   "nom": "Steevy Gustave",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Essonne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA607395",
+   "nom": "Stéphane Travert",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Manche",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA687214",
+   "nom": "Sylvain Berrios",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Val-de-Marne",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794678",
+   "nom": "Thierry Frappé",
+   "groupe": "Rassemblement National",
+   "groupeAbrev": "RN",
+   "departement": "Pas-de-Calais",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841681",
+   "nom": "Thierry Sother",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Bas-Rhin",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841553",
+   "nom": "Thierry Tesson",
+   "groupe": "Rassemblement National",
+   "groupeAbrev": "RN",
+   "departement": "Nord",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA842125",
+   "nom": "Thomas Lam",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Hauts-de-Seine",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA796062",
+   "nom": "Thomas Portes",
+   "groupe": "La France insoumise - Nouveau Front Populaire",
+   "groupeAbrev": "LFI-NFP",
+   "departement": "Seine-Saint-Denis",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA841223",
+   "nom": "Tristan Lahais",
+   "groupe": "Écologiste et Social",
+   "groupeAbrev": "ECOS",
+   "departement": "Ille-et-Vilaine",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA227089",
+   "nom": "Valérie Létard",
+   "groupe": "Libertés, Indépendants, Outre-mer et Territoires",
+   "groupeAbrev": "LIOT",
+   "departement": "Nord",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA840673",
+   "nom": "Valérie Rossi",
+   "groupe": "Socialistes et apparentés",
+   "groupeAbrev": "SOC",
+   "departement": "Hautes-Alpes",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA309643",
+   "nom": "Véronique Besse",
+   "groupe": "Non inscrit",
+   "groupeAbrev": "NI",
+   "departement": "Vendée",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794578",
+   "nom": "Véronique Ludmann",
+   "groupe": "Horizons & Indépendants",
+   "groupeAbrev": "HOR",
+   "departement": "Oise",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA712014",
+   "nom": "Vincent Ledoux",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Nord",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA840685",
+   "nom": "Vincent Trébuchet",
+   "groupe": "Union des droites pour la République",
+   "groupeAbrev": "UDR",
+   "departement": "Ardèche",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA794486",
+   "nom": "Violette Spillebout",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Nord",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA330008",
+   "nom": "Xavier Breton",
+   "groupe": "Droite Républicaine",
+   "groupeAbrev": "DR",
+   "departement": "Ain",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA795908",
+   "nom": "Yannick Chenevard",
+   "groupe": "Ensemble pour la République",
+   "groupeAbrev": "EPR",
+   "departement": "Var",
+   "dossiersRapporteur": 1
+  },
+  {
+   "id": "PA793174",
+   "nom": "Yannick Monnet",
+   "groupe": "Gauche Démocrate et Républicaine",
+   "groupeAbrev": "GDR",
+   "departement": "Allier",
+   "dossiersRapporteur": 1
+  }
+ ]
+}

@@ -281,6 +281,8 @@ td small.role {
   margin-top: 28px;
 }
 .top10 > .panel { padding: 26px 24px 20px; }
+.rapporteurs-panel { margin-top: 28px; }
+.rapporteurs-intro { font-size: 14px; line-height: 1.6; color: var(--muted); margin: 0 0 18px; }
 .top10 table { min-width: 0; }
 .top10 td { padding: 12px 10px; }
 .top10 .pill { margin-left: 4px; padding: 2px 8px; font-size: 10.5px; vertical-align: 1px; }
