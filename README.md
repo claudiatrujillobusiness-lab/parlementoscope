@@ -4,7 +4,8 @@ Observatoire citoyen de l’activité parlementaire des députés de l’Assembl
 
 ## Fonctionnalités
 
-- Classement des députés selon leurs prises de parole en séance publique de la 17e législature.
+- Classement mensuel des députés selon leurs prises de parole en séance publique et en commission de la 17e législature.
+- Colonne « Lieu principal » indiquant la séance publique ou la commission où le député a le plus pris la parole, avec le sujet associé.
 - Classement des députés selon le nombre de dossiers de lois et projets de loi pour lesquels ils ont été nommés rapporteur officiel.
 - Recherche par nom, groupe ou département.
 - Filtres par thématique et par commission permanente.
@@ -19,7 +20,16 @@ node scripts/build-data.mjs
 node scripts/build-rapporteurs.mjs
 ```
 
-Le premier script télécharge les comptes rendus de séance et les données AMO10, puis réécrit `data/parlementoscope.json`. Le second télécharge les dossiers législatifs et les données AMO10, puis réécrit `data/rapporteurs.json`.
+Le premier script télécharge les comptes rendus de séance, l'agenda des réunions et les données AMO10, puis réécrit `data/parlementoscope.json`. Les comptes rendus de commission sont mis en cache dans `/tmp/parlementoscope-cache/commissions` pour éviter de les retélécharger. Le second script télécharge les dossiers législatifs et les données AMO10, puis réécrit `data/rapporteurs.json`.
+
+### Méthode du classement des prises de parole
+
+- La comparaison mensuelle utilise le dernier mois calendaire couvert et le mois calendaire immédiatement précédent ; le mois en cours peut être incomplet.
+- Les interventions en séance publique et en commission sont comptées, puis distinguées dans les données.
+- Le lieu principal est le lieu et le sujet avec le plus d'interventions comptées pour le député ; il ne repose pas sur la seule appartenance à une commission.
+- Les séquences de questions au gouvernement (codes QG, QOSD et QPM), réponses comprises, sont exclues de tous les totaux, thèmes, mois et localisations.
+- Les orateurs non députés, les interventions étiquetées rapporteur ou président de commission, les députés titulaires d’un mandat actif de président de commission et Yaël Braun-Pivet sont exclus.
+- Les réunions de commission sans compte rendu écrit de débat ne peuvent pas être converties en prises de parole ; elles ne sont pas assimilées à des interventions.
 
 Les exclusions manuelles, notamment celle de la présidente de l’Assemblée nationale, sont définies dans `data/roles.json`.
 
@@ -38,6 +48,8 @@ Sources officielles :
 - [Dossiers législatifs de l’Assemblée nationale](https://data.assemblee-nationale.fr/static/openData/repository/17/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip)
 - [Députés actifs, mandats et organes](https://data.assemblee-nationale.fr/static/openData/repository/17/amo/deputes_actifs_mandats_actifs_organes/AMO10_deputes_actifs_mandats_actifs_organes.json.zip)
 - [Comptes rendus de séance](https://data.assemblee-nationale.fr/static/openData/repository/17/vp/syceronbrut/syseron.xml.zip)
+- [Agenda des réunions](https://data.assemblee-nationale.fr/static/openData/repository/17/vp/reunions/Agenda.json.zip)
+- [Comptes rendus de commission](https://www.assemblee-nationale.fr/dyn/opendata/)
 
 ## Démarrer en local
 

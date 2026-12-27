@@ -3,10 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   commissions,
+  commissionsParolees,
   deputies,
-  latestWeek,
+  latestMonth,
   meta,
-  shortDate,
+  monthLabel,
   topics,
 } from "@/lib/data";
 import { metaRapporteurs, rapporteurs } from "@/lib/rapporteurs";
@@ -35,7 +36,7 @@ export default function Home() {
   const [sort, setSort] = useState<"desc" | "asc">("desc");
   const [page, setPage] = useState(1);
   const [rankTopic, setRankTopic] = useState(topics[1] ?? topics[0]);
-  const [rankCommission, setRankCommission] = useState(commissions[0]);
+  const [rankCommission, setRankCommission] = useState(commissionsParolees[0]);
   const [rapporteurPage, setRapporteurPage] = useState(1);
 
   const filtered = useMemo(() => deputies
@@ -59,8 +60,9 @@ export default function Home() {
     [rankTopic]);
 
   const topByCommission = useMemo(() => deputies
-    .filter(d => rankCommission === commissions[0] || d.commissionNames.includes(rankCommission))
-    .sort((a, b) => metric(b) - metric(a))
+    .map(d => ({ d, n: rankCommission === commissionsParolees[0] ? d.total : (d.commissionsParlees[rankCommission] ?? 0) }))
+    .filter(x => x.n > 0)
+    .sort((a, b) => b.n - a.n)
     .slice(0, 10),
     [rankCommission]);
 
@@ -71,14 +73,14 @@ export default function Home() {
   return <main className="shell">
     <header className="topbar">
       <a className="brand" href="/">PARLEMENTOSCOPE</a>
-      <span className="legislature">17e LÉGISLATURE · SÉANCES PUBLIQUES</span>
+      <span className="legislature">17e LÉGISLATURE · SÉANCES PUBLIQUES ET COMMISSIONS</span>
     </header>
 
     <section className="hero">
       <p className="eyebrow">OBSERVATOIRE CITOYEN</p>
       <h1>Qui fait vivre le débat parlementaire&nbsp;?</h1>
-      <p className="intro">Classement des députés de l'Assemblée nationale selon leurs prises de parole en séance publique, depuis l'ouverture de la 17e législature. Filtrez par thématique ou par commission permanente.</p>
-      <div className="notice"><strong>Données réelles :</strong> {meta.couverture.seancesAnalysees} séances publiques analysées ({meta.couverture.interventionsComptees.toLocaleString("fr-FR")} prises de parole), source comptes rendus officiels de l'Assemblée nationale. Mise à jour du générateur&nbsp;: {meta.generatedAt.slice(0, 10)}.</div>
+      <p className="intro">Classement des députés de l'Assemblée nationale selon leurs prises de parole en séance publique et en commission, depuis l'ouverture de la 17e législature. Filtrez par thématique ou par commission permanente.</p>
+      <div className="notice"><strong>Données réelles :</strong> {meta.couverture.seancesAnalysees} séances publiques et {meta.couverture.reunionsCommissionAnalysees.toLocaleString("fr-FR")} comptes rendus de commission examinés ({meta.couverture.interventionsComptees.toLocaleString("fr-FR")} prises de parole), sources officielles de l'Assemblée nationale. Mise à jour du générateur&nbsp;: {meta.generatedAt.slice(0, 10)}.{meta.couverture.comptesRendusCommissionIndisponibles > 0 && <> {meta.couverture.comptesRendusCommissionIndisponibles.toLocaleString("fr-FR")} comptes rendus de commission indisponibles ne sont pas comptés.</>}</div>
     </section>
 
     <section className="panel">
@@ -86,7 +88,7 @@ export default function Home() {
         <label>Thématique
           <select value={topic} onChange={e => setTopic(e.target.value)}>{topics.map(x => <option key={x}>{x}</option>)}</select>
         </label>
-        <label>Commission
+        <label>Commission (appartenance)
           <select value={commission} onChange={e => setCommission(e.target.value)}>{commissions.map(x => <option key={x}>{x}</option>)}</select>
         </label>
         <label className="search">Rechercher un député
@@ -101,7 +103,7 @@ export default function Home() {
 
       <div className="table-wrap">
         <table>
-          <thead><tr><th>Rang</th><th>Député</th><th>Groupe</th><th>Prises de parole</th><th>Cette semaine</th></tr></thead>
+          <thead><tr><th>Rang</th><th>Député</th><th>Groupe</th><th>Prises de parole</th><th>Lieu principal</th><th>Dernier mois</th></tr></thead>
           <tbody>{visible.map((d, i) => {
             const current = d.recent.at(-1) ?? 0;
             const before = d.recent.at(-2) ?? 0;
@@ -111,22 +113,28 @@ export default function Home() {
               <td>
                 <strong>{d.name}</strong>
                 {d.role && <small className="role">{d.role}</small>}
-                {!d.role && <small>{d.commissionNames[0] ?? "—"}</small>}
               </td>
               <td>
                 <GroupPill group={d.group} />
                 <small>{d.department}</small>
               </td>
               <td className="number">{metric(d).toLocaleString("fr-FR")}</td>
+              <td className="location-cell">
+                {d.lieuPrincipal ? <>
+                  <strong>{d.lieuPrincipal.nom}</strong>
+                  {d.lieuPrincipal.sujet && <small>{d.lieuPrincipal.sujet}</small>}
+                  <small className="location-type">{d.lieuPrincipal.type === "commission" ? "Commission" : "Séance publique"} · {d.lieuPrincipal.total.toLocaleString("fr-FR")} interventions</small>
+                </> : <span>—</span>}
+              </td>
               <td>
-                <div className="week-cell">
-                  <span className="week-num">{current.toLocaleString("fr-FR")}</span>
+                <div className="month-cell">
+                  <span className="month-num">{current.toLocaleString("fr-FR")}</span>
                   <DeltaChip delta={delta} compact />
                 </div>
               </td>
             </tr>;
           })}
-          {visible.length === 0 && <tr><td colSpan={5} className="empty">Aucun résultat avec ces filtres.</td></tr>}</tbody>
+          {visible.length === 0 && <tr><td colSpan={6} className="empty">Aucun résultat avec ces filtres.</td></tr>}</tbody>
         </table>
       </div>
 
@@ -135,7 +143,7 @@ export default function Home() {
         <span className="pager-info">{filtered.length === 0 ? "—" : <>Députés {(safePage - 1) * PER_PAGE + 1}–{Math.min(safePage * PER_PAGE, filtered.length)} sur {filtered.length.toLocaleString("fr-FR")}</>}</span>
         <button className="pager-btn" disabled={safePage >= pageCount} onClick={() => setPage(safePage + 1)}>Suivant →</button>
       </nav>
-      <p className="footnote">« Cette semaine » compte les prises de parole de la dernière semaine couverte par les comptes rendus ({latestWeek ? `${shortDate(latestWeek.debut)} → ${shortDate(latestWeek.fin)}` : "—"}), avec l'évolution par rapport à la semaine précédente. Unité de comptage : une prise de parole = un ensemble de paragraphes consécutifs attribués au même député dans un même point de l'ordre du jour (minimum 5 mots), hors didascalies. Détail dans <code>scripts/build-data.mjs</code>.</p>
+      <p className="footnote">« Dernier mois » compte les prises de parole du dernier mois calendaire couvert ({latestMonth ? monthLabel(latestMonth.debut) : "—"}), avec l'évolution par rapport au mois précédent ; ce mois peut être incomplet. « Lieu principal » indique la séance publique ou la commission où le député a le plus pris la parole, avec le sujet associé, et non sa seule appartenance à une commission. Les séquences de questions au gouvernement sont exclues. Unité de comptage : un ensemble de paragraphes consécutifs attribués au même député dans un même point ou une même réunion (minimum 5 mots), hors didascalies. Détail dans <code>scripts/build-data.mjs</code>.</p>
     </section>
 
     <section className="top10">
@@ -159,15 +167,15 @@ export default function Home() {
       <section className="panel">
         <p className="eyebrow">10 PREMIERS · PAR COMMISSION</p>
         <label className="rank-select">Commission
-          <select value={rankCommission} onChange={e => setRankCommission(e.target.value)}>{commissions.map(x => <option key={x}>{x}</option>)}</select>
+          <select value={rankCommission} onChange={e => setRankCommission(e.target.value)}>{commissionsParolees.map(x => <option key={x}>{x}</option>)}</select>
         </label>
         <div className="table-wrap mini">
           <table>
             <thead><tr><th>Rang</th><th>Député</th><th>Prises de parole</th></tr></thead>
-            <tbody>{topByCommission.map((d, i) => <tr key={d.id}>
+            <tbody>{topByCommission.map(({ d, n }, i) => <tr key={d.id}>
               <td className="rank">{i + 1}</td>
               <td><strong>{d.name}</strong> <GroupPill group={d.group} /></td>
-              <td className="number">{metric(d).toLocaleString("fr-FR")}</td>
+              <td className="number">{n.toLocaleString("fr-FR")}</td>
             </tr>)}</tbody>
           </table>
         </div>
@@ -203,10 +211,10 @@ export default function Home() {
 
     <section className="method">
       <div><p className="eyebrow">TRANSPARENCE</p><h2>Une méthode vérifiable, pas une note opaque.</h2></div>
-      <p>Les données proviennent des comptes rendus de séance publique et des dossiers législatifs officiels de l'Assemblée nationale (17e législature). Pour les prises de parole, les orateurs non députés (ministres, fonctionnaires) ne sont pas comptés, ainsi que les interventions étiquetées « rapporteur » ou « président de commission ». Yaël Braun-Pivet, présidente de l'Assemblée nationale, est exclue des classements des prises de parole et des rapporteurs, en raison de sa fonction institutionnelle. Pour le classement des rapporteurs, chaque dossier est compté une fois par député, uniquement pour les nominations avec le type « rapporteur » ; les autres rôles sont exclus. Les limites de la méthode sont documentées et les scripts de génération sont réexécutables publiquement via <code>node scripts/build-data.mjs</code> et <code>node scripts/build-rapporteurs.mjs</code>.</p>
+      <p>Les données proviennent des comptes rendus de séance publique et de commission, de l'agenda officiel et des dossiers législatifs de l'Assemblée nationale (17e législature). Pour les prises de parole, les orateurs non députés (ministres, fonctionnaires et invités) ne sont pas comptés, ainsi que les interventions étiquetées « rapporteur » ou « président de commission ». Les séquences de questions au gouvernement (QG, QOSD et QPM), réponses comprises, sont exclues. Yaël Braun-Pivet, présidente de l'Assemblée nationale, est exclue des classements des prises de parole et des rapporteurs, en raison de sa fonction institutionnelle. Le classement mensuel compare le dernier mois calendaire couvert au mois précédent. Le lieu principal repose sur les interventions effectivement comptées, et non sur la seule appartenance à une commission. Pour le classement des rapporteurs, chaque dossier est compté une fois par député, uniquement pour les nominations avec le type « rapporteur » ; les autres rôles sont exclus. Les limites de la méthode sont documentées et les scripts de génération sont réexécutables publiquement via <code>node scripts/build-data.mjs</code> et <code>node scripts/build-rapporteurs.mjs</code>.</p>
     </section>
 
-    <footer><span>PARLEMENTOSCOPE</span><span>Données officielles · Assemblée nationale · Comptes rendus et dossiers législatifs</span></footer>
+    <footer><span>PARLEMENTOSCOPE</span><span>Données officielles · Assemblée nationale · Séances, commissions et dossiers législatifs</span></footer>
   </main>;
 }
 
