@@ -29,6 +29,10 @@ const GROUP_STYLES: Record<string, { bg: string; ink: string }> = {
   "NI": { bg: "#eef0f3", ink: "#4b5563" },
 };
 
+function normalizeSearch(value: string) {
+  return value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
 export default function Home() {
   const [topic, setTopic] = useState(topics[0]);
   const [commission, setCommission] = useState(commissions[0]);
@@ -66,9 +70,16 @@ export default function Home() {
     .slice(0, 10),
     [rankCommission]);
 
-  const rapporteurPageCount = Math.max(1, Math.ceil(rapporteurs.length / PER_PAGE));
+  const [rapporteurQuery, setRapporteurQuery] = useState("");
+  const filteredRapporteurs = useMemo(() => {
+    const search = normalizeSearch(rapporteurQuery);
+    return rapporteurs
+      .map((d, index) => ({ ...d, rank: index + 1 }))
+      .filter(d => [d.name, d.group, d.department].some(value => normalizeSearch(value).includes(search)));
+  }, [rapporteurQuery]);
+  const rapporteurPageCount = Math.max(1, Math.ceil(filteredRapporteurs.length / PER_PAGE));
   const safeRapporteurPage = Math.min(rapporteurPage, rapporteurPageCount);
-  const visibleRapporteurs = rapporteurs.slice((safeRapporteurPage - 1) * PER_PAGE, safeRapporteurPage * PER_PAGE);
+  const visibleRapporteurs = filteredRapporteurs.slice((safeRapporteurPage - 1) * PER_PAGE, safeRapporteurPage * PER_PAGE);
 
   return <main className="shell">
     <header className="topbar">
@@ -190,22 +201,30 @@ export default function Home() {
         </div>
       </div>
       <p className="rapporteurs-intro">Députés en exercice de la 17e législature classés selon le nombre de dossiers de lois et projets de loi pour lesquels ils ont été nommés rapporteur officiel. La présidente de l'Assemblée nationale est exclue de ce classement.</p>
+      <div className="filters">
+        <label>Rechercher un rapporteur
+          <input type="search" value={rapporteurQuery} placeholder="Nom, groupe ou département…"
+            onChange={e => { setRapporteurQuery(e.target.value); setRapporteurPage(1); }} />
+        </label>
+      </div>
+      {filteredRapporteurs.length === 0 ? <p role="status">Aucun rapporteur trouvé.</p> : <>
       <div className="table-wrap">
         <table>
-          <thead><tr><th>Rang</th><th>Député</th><th>Groupe</th><th>Dossiers de loi</th></tr></thead>
-          <tbody>{visibleRapporteurs.map((d, i) => <tr key={d.id}>
-            <td className="rank">{(safeRapporteurPage - 1) * PER_PAGE + i + 1}</td>
+          <thead><tr><th>Rang général</th><th>Député</th><th>Groupe</th><th>Dossiers de loi</th></tr></thead>
+          <tbody>{visibleRapporteurs.map(d => <tr key={d.id}>
+            <td className="rank">{d.rank}</td>
             <td><strong>{d.name}</strong><small>{d.department}</small></td>
             <td><GroupPill group={d.group} /></td>
             <td className="number">{d.total.toLocaleString("fr-FR")}</td>
           </tr>)}</tbody>
         </table>
       </div>
-      <nav className="pager" aria-label="Navigation entre les pages">
+      <nav className="pager" aria-label="Pages des rapporteurs">
         <button className="pager-btn" disabled={safeRapporteurPage <= 1} onClick={() => setRapporteurPage(safeRapporteurPage - 1)}>← Précédent</button>
-        <span className="pager-info">Députés {(safeRapporteurPage - 1) * PER_PAGE + 1}–{Math.min(safeRapporteurPage * PER_PAGE, rapporteurs.length)} sur {rapporteurs.length.toLocaleString("fr-FR")}</span>
+        <span className="pager-info" role="status">Députés {(safeRapporteurPage - 1) * PER_PAGE + 1}–{Math.min(safeRapporteurPage * PER_PAGE, filteredRapporteurs.length)} sur {filteredRapporteurs.length.toLocaleString("fr-FR")}</span>
         <button className="pager-btn" disabled={safeRapporteurPage >= rapporteurPageCount} onClick={() => setRapporteurPage(safeRapporteurPage + 1)}>Suivant →</button>
       </nav>
+      </>}
       <p className="footnote">Un dossier est compté une fois par député, même en cas de nominations multiples. Seules les nominations avec le type « rapporteur » sont retenues ; les rapporteurs pour avis, spéciaux et généraux sont exclus. Les résolutions, missions d'information et commissions d'enquête ne sont pas incluses. Yaël Braun-Pivet, présidente de l'Assemblée nationale, est exclue des classements des prises de parole et des rapporteurs. {metaRapporteurs.couverture.deputesClasses.toLocaleString("fr-FR")} députés classés à partir de {metaRapporteurs.couverture.dossiersLegislatifsAnalyses.toLocaleString("fr-FR")} dossiers législatifs examinés. Méthodologie détaillée dans <code>scripts/build-rapporteurs.mjs</code>.</p>
     </section>
 
